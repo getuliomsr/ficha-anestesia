@@ -18,13 +18,13 @@ body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Robot
 
 header{padding:18px 20px;border-radius:var(--radius);margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent)}
 header h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-0.01em}
-header .subtitle{color:var(--ink-2);font-size:13px;margin-top:3px}
 
 .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);margin-bottom:14px}
 details{margin:0}
 summary{cursor:pointer;padding:13px 16px;font-weight:600;display:flex;align-items:center;gap:10px;user-select:none;border-radius:var(--radius)}
 summary::-webkit-details-marker{display:none}
 summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+summary .st-chip+.chev{margin-left:8px}
 details[open] summary .chev{transform:rotate(90deg)}
 details[open] summary{border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
 .section-content{padding:18px 16px}
@@ -34,25 +34,31 @@ details[open] summary{border-bottom:1px solid var(--line);border-radius:var(--ra
 .field{margin-bottom:14px}
 .field:last-child{margin-bottom:0}
 label{font-size:12.5px;color:var(--ink-2);display:block;margin-bottom:5px;font-weight:500}
-input[type="text"],input[type="number"],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input[type="text"],input[type="number"],input[type="date"],input[type="datetime-local"],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;font-family:inherit}
+input:disabled{background:#f1f5f9;color:var(--muted);cursor:not-allowed}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-textarea{min-height:74px;resize:vertical;font-family:inherit}
+textarea{min-height:74px;resize:vertical}
 .inline{display:flex;gap:8px;align-items:center}
+.inline>.checkbox-label{flex:0 0 auto}
 .checkbox-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.checkbox-label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);transition:background .15s,border-color .15s}
+.checkbox-label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);transition:background .15s,border-color .15s;margin:0;color:var(--ink)}
 .checkbox-label:hover{border-color:var(--line-2);background:#f8fafc}
-.checkbox-label input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--accent)}
+.checkbox-label:has(input:checked){border-color:var(--accent);background:#f0fdfa}
+.checkbox-label input[type="checkbox"],.checkbox-label input[type="radio"]{cursor:pointer;width:15px;height:15px;margin:0;accent-color:var(--accent)}
+.sep{width:1px;background:var(--line-2);margin:2px 4px}
 .divider{height:1px;background:var(--line);margin:18px 0}
 .subsection{background:#f8fafc;padding:14px;border-radius:8px;margin-top:10px;border:1px solid var(--line)}
 .subsection > label:first-child{font-weight:600;color:var(--ink)}
 .strong{font-weight:600;color:var(--ink);font-size:13.5px;display:block;margin-bottom:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-button{padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+button{padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;font-family:inherit}
 button.primary{background:var(--accent);color:#fff}
 button.primary:hover{background:var(--accent-dark)}
 button.secondary{background:#fff;color:var(--ink-2);border-color:var(--line-2)}
 button.secondary:hover{background:#f1f5f9;color:var(--ink)}
+button.small{padding:7px 12px;font-size:13px}
 
 .badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-size:12px;font-weight:700;color:#fff}
 .badge.s{background:var(--ok)}
@@ -61,16 +67,18 @@ button.secondary:hover{background:#f1f5f9;color:var(--ink)}
 .badge.r{background:#475569}
 
 h2{margin:22px 0 10px;font-size:15px;font-weight:650;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
-#resultado,#evResultado{white-space:pre-wrap;padding:18px;background:#fff;border-radius:var(--radius);border:1px solid var(--line);min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.resultado{white-space:pre-wrap;padding:18px;background:#fff;border-radius:var(--radius);border:1px solid var(--line);min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
 .resultado-vazio{color:var(--muted);text-align:center;padding:32px;font-style:italic;font-family:inherit}
 @media(max-width:768px){.grid,.grid-3{grid-template-columns:1fr}body{padding:16px 10px}}
 
 .tabs{display:flex;gap:6px;margin-top:14px}
-.tab{padding:9px 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s}
+.tab{padding:9px 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer}
 .tab:hover{background:#f1f5f9}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
-.block>h3{margin:0 0 12px;font-size:14px;font-weight:650;color:var(--ink)}
+.block>h3,.block-head h3{margin:0 0 12px;font-size:14px;font-weight:650;color:var(--ink)}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.block-head h3{margin:0}
 .block.alert{border-left:4px solid var(--warn)}
 .block.bundle{border-left:4px solid var(--accent)}
 .bundle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 20px}
@@ -80,7 +88,6 @@ h2{margin:22px 0 10px;font-size:15px;font-weight:650;color:var(--ink-2);text-tra
 select.st-pend{border-color:var(--warn);color:var(--warn);font-weight:700;background:#fffbeb}
 select.st-feito{border-color:var(--accent);color:var(--accent)}
 select.st-nao{color:var(--muted)}
-.section-content summary,details.card>summary{font-weight:600}
 .rep-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:9px 0;border-bottom:1px dashed var(--line)}
 .rep-row>select,.rep-row>input[type=text]{flex:1;min-width:130px}
 .rep-row input[type=date]{min-width:150px}
@@ -90,14 +97,33 @@ select.st-nao{color:var(--muted)}
 .rep-rm:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .rep-add{margin-top:12px}
 .drug-row{display:flex;align-items:center;gap:10px;padding:4px 0}
-.drug-row .checkbox-label{flex:0 0 auto;min-width:160px;border:none;padding:4px 0}
-.drug-row .checkbox-label:hover{background:none}
+.drug-row .checkbox-label{flex:0 0 auto;min-width:160px;border:none;padding:4px 0;background:none}
 .drug-row .drug-rate{flex:0 0 90px;min-width:70px}
 .drug-row .drug-unit{flex:0 0 auto;width:auto;min-width:120px}
 .vent-info{font-size:12.5px;color:var(--ink-2);margin-top:10px;padding:8px 11px;background:#f1f5f9;border-radius:8px}
 .vent-info.warn{background:#fffbeb;color:var(--warn);font-weight:600;border:1px solid #fde68a}
 .vent-info:empty{display:none}
 
+/* Normal / Alterado / Não avaliado */
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg label{margin:0;display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;border-right:1px solid var(--line-2);user-select:none;transition:background .15s}
+.seg label:last-child span{border-right:none}
+.seg span:hover{background:#f1f5f9}
+.seg input:checked+span{background:var(--accent);color:#fff}
+.seg input[value=alterado]:checked+span{background:var(--warn)}
+.seg input[value=na]:checked+span{background:#64748b}
+.st-chip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:auto;background:#fef2f2;color:#b91c1c}
+.st-chip.normal{background:var(--accent-soft);color:var(--accent-dark)}
+.st-chip.alterado{background:#fef3c7;color:var(--warn)}
+.st-chip.na{background:#e2e8f0;color:#475569}
+.sis-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:var(--warn)}
+.toast.erro{background:#b91c1c}
 </style>
 </head>
 <body>
@@ -106,10 +132,11 @@ select.st-nao{color:var(--muted)}
 <h1>Ferramentas de Anestesia</h1>
 <div class="tabs">
 <button class="tab active" data-tab="sbar">SBAR — Passagem</button>
-<button class="tab" data-tab="evolucao">Evolução UTI / Pós-op</button>
+<button class="tab" data-tab="ev">Evolução UTI / Pós-op</button>
 </div>
 </header>
 
+<!-- ============================ SBAR ============================ -->
 <div id="tab-sbar" class="tabpanel">
 
 <details open class="card">
@@ -140,7 +167,7 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" value="Noradrenalina" class="drogaOrigem"/> Noradrenalina</label>
 <label class="checkbox-label"><input type="checkbox" value="Vasopressina" class="drogaOrigem"/> Vasopressina</label>
 <label class="checkbox-label"><input type="checkbox" value="Dobutamina" class="drogaOrigem"/> Dobutamina</label>
-<label class="checkbox-label"><input type="checkbox" id="drogasOrigemOutrosChk"/> Outros</label>
+<label class="checkbox-label"><input type="checkbox" id="drogasOrigemOutrosChk" data-toggle="drogasOrigemOutros"/> Outros</label>
 </div>
 <input type="text" id="drogasOrigemOutros" style="display:none;margin-top:10px" placeholder="Especifique"/>
 </div>
@@ -160,16 +187,18 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" value="DAC" class="comorb"/> DAC</label>
 <label class="checkbox-label"><input type="checkbox" value="DPOC" class="comorb"/> DPOC</label>
 <label class="checkbox-label"><input type="checkbox" value="DRC" class="comorb"/> DRC</label>
-<label class="checkbox-label"><input type="checkbox" id="comorbOutrosChk"/> Outras</label>
+<label class="checkbox-label"><input type="checkbox" id="comorbOutrosChk" class="comorb" data-toggle="comorbOutrosTxt"/> Outras</label>
+<span class="sep"></span>
 <label class="checkbox-label"><input type="checkbox" id="semComorb"/> Sem comorbidades</label>
+<label class="checkbox-label"><input type="checkbox" id="comorbDesc"/> Desconhecidas</label>
 </div>
 <input type="text" id="comorbOutrosTxt" style="display:none;margin-top:10px" placeholder="Especifique"/>
 </div>
 <div class="grid">
-<div class="field"><label>Alergias</label><input type="text" id="alergias" placeholder="Ex: Dipirona"/></div>
+<div class="field"><label>Alergias</label><div class="inline"><input type="text" id="alergias" placeholder="Ex: Dipirona"/><label class="checkbox-label"><input type="checkbox" id="alergiasDesc"/> Desconhecido</label></div></div>
 <div class="field"><label>Cirurgias prévias</label><input type="text" id="cirurgias" placeholder="Ex: Colecistectomia"/></div>
 </div>
-<div class="field"><label>Medicações de uso habitual</label><input type="text" id="medicacoes" placeholder="Ex: Losartana 50mg"/></div>
+<div class="field"><label>Medicações de uso habitual</label><div class="inline"><input type="text" id="medicacoes" placeholder="Ex: Losartana 50mg"/><label class="checkbox-label"><input type="checkbox" id="medicacoesDesc"/> Desconhecido</label></div></div>
 </div>
 </details>
 
@@ -178,15 +207,18 @@ select.st-nao{color:var(--muted)}
 <div class="section-content">
 <div class="field"><span class="strong">Técnica Anestésica</span>
 <div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="agBalanceada"/> AG balanceada</label>
-<label class="checkbox-label"><input type="checkbox" id="tiva"/> TIVA</label>
-<label class="checkbox-label"><input type="checkbox" id="sedacao"/> Sedação</label>
-<label class="checkbox-label"><input type="checkbox" id="bloqueioNeuro"/> Neuroeixo</label>
+<label class="checkbox-label"><input type="radio" name="tecnica" id="agBalanceada" data-toggle="agenteWrap"/> AG balanceada</label>
+<label class="checkbox-label"><input type="radio" name="tecnica" id="tiva"/> TIVA</label>
+<label class="checkbox-label"><input type="radio" name="tecnica" id="sedacao"/> Sedação</label>
+<span class="sep"></span>
+<label class="checkbox-label"><input type="checkbox" id="bloqueioNeuro" data-toggle="neuroeixoOpcoes"/> Neuroeixo</label>
 </div>
+<div class="hint">Opções redondas admitem uma só escolha — clique de novo para desmarcar.</div>
+<div id="agenteWrap" style="display:none;margin-top:10px;max-width:260px"><label>Agente inalatório</label><select id="agenteInal"><option>sevoflurano</option><option>desflurano</option><option>isoflurano</option></select></div>
 <div id="neuroeixoOpcoes" style="display:none" class="subsection">
 <div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="raqui"/> Raquianestesia</label>
-<label class="checkbox-label"><input type="checkbox" id="peridural"/> Peridural</label>
+<label class="checkbox-label"><input type="checkbox" id="raqui" data-toggle="raquiDetalhes"/> Raquianestesia</label>
+<label class="checkbox-label"><input type="checkbox" id="peridural" data-toggle="periduralDetalhes"/> Peridural</label>
 </div>
 <div id="raquiDetalhes" style="display:none;margin-top:10px">
 <div class="grid-3"><input type="text" id="raquiNivel" placeholder="Nível"/><input type="text" id="raquiAgulha" placeholder="Agulha"/><input type="text" id="raquiMed" placeholder="Anestésico/adjuvante"/></div>
@@ -209,18 +241,16 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" id="monPAI"/> PAI</label>
 <label class="checkbox-label"><input type="checkbox" id="monPVC"/> PVC</label>
 <label class="checkbox-label"><input type="checkbox" id="monBIS"/> BIS</label>
-<label class="checkbox-label"><input type="checkbox" id="monOutrosChk"/> Outros</label>
+<label class="checkbox-label"><input type="checkbox" id="monOutrosChk" data-toggle="monOutrosTxt"/> Outros</label>
 </div>
 <input type="text" id="monOutrosTxt" style="display:none;margin-top:8px" placeholder="Especifique"/>
 </div>
-
-<div class="divider"></div>
 
 <div class="subsection" id="inducaoCampos" style="display:none">
 <label>Indução e Via Aérea</label>
 <div class="grid">
 <div class="field"><label>Dispositivo</label><select id="deviceType"><option value="tubo">Tubo oro/nasotraqueal</option><option value="ml">Máscara laríngea</option><option value="traq">Traqueostomia</option></select></div>
-<div class="field" style="display:flex;align-items:flex-end"><label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="inducaoRotina"/> Sem intercorrências (não detalhar)</label></div>
+<div class="field" style="display:flex;align-items:flex-end"><label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="inducaoRotina" data-hide="inducaoDetalhes"/> Sem intercorrências (não detalhar)</label></div>
 </div>
 <div id="inducaoDetalhes">
 <div class="grid">
@@ -252,26 +282,26 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" value="Dexmedetomidina" class="analgVen"/> Dexmedetomidina</label>
 <label class="checkbox-label"><input type="checkbox" value="Cetamina" class="analgVen"/> Cetamina</label>
 <label class="checkbox-label"><input type="checkbox" value="Magnésio" class="analgVen"/> Magnésio</label>
-<label class="checkbox-label"><input type="checkbox" id="analgVenOutros"/> Outros</label>
+<label class="checkbox-label"><input type="checkbox" id="analgVenOutros" data-toggle="analgVenOutrosTxt"/> Outros</label>
 </div>
 <input type="text" id="analgVenOutrosTxt" style="display:none;margin-top:8px" placeholder="Especifique"/>
 </div>
-<div class="subsection"><label class="checkbox-label"><input type="checkbox" id="analgBloqPerif"/> Bloqueio periférico</label>
+<div class="subsection"><label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="analgBloqPerif" data-toggle="analgBloqPerifTxt"/> Bloqueio periférico</label>
 <input type="text" id="analgBloqPerifTxt" style="display:none;margin-top:8px" placeholder="Qual bloqueio"/>
 </div>
-<label style="margin-top:8px;color:var(--muted)">Analgesia por neuroeixo (peridural/raqui) é registrada em Técnica Anestésica &rarr; Neuroeixo.</label>
+<div class="hint">Analgesia por neuroeixo (peridural/raqui) é registrada em Técnica Anestésica → Neuroeixo.</div>
 </div>
 
 <div class="divider"></div>
 
 <div class="field"><span class="strong">Hemodinâmica</span>
 <div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="hemoEstavel" checked/> Estável</label>
-<label class="checkbox-label"><input type="checkbox" id="hemoInstavel"/> Instável</label>
+<label class="checkbox-label"><input type="radio" name="hemo" id="hemoEstavel" checked/> Estável</label>
+<label class="checkbox-label"><input type="radio" name="hemo" id="hemoInstavel" data-toggle="hemoInstDet"/> Instável</label>
 </div>
 <div id="hemoInstDet" style="display:none" class="subsection">
 <div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="usoVaso"/> Drogas vasoativas</label>
+<label class="checkbox-label"><input type="checkbox" id="usoVaso" data-toggle="vasoDet"/> Drogas vasoativas</label>
 <label class="checkbox-label"><input type="checkbox" id="hemoArritmia"/> Arritmia</label>
 </div>
 <div id="vasoDet" style="display:none;margin-top:10px">
@@ -281,13 +311,13 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" value="Dobutamina" class="vasoChk"/> Dobutamina</label>
 <label class="checkbox-label"><input type="checkbox" value="Nitroglicerina" class="vasoChk"/> Nitroglicerina</label>
 <label class="checkbox-label"><input type="checkbox" value="Nitroprussiato" class="vasoChk"/> Nitroprussiato</label>
-<label class="checkbox-label"><input type="checkbox" id="vasoOutrosChk"/> Outros</label>
+<label class="checkbox-label"><input type="checkbox" id="vasoOutrosChk" data-toggle="vasoOutrosTxt"/> Outros</label>
 </div>
 <input type="text" id="vasoOutrosTxt" style="display:none;margin-top:8px" placeholder="Especifique"/>
-<label style="margin-top:10px">Doses (mcg/kg/min)</label>
+<label style="margin-top:10px">Doses (mcg/kg/min; vasopressina em U/min)</label>
 <div class="grid-3">
 <input type="number" id="doseNorad" placeholder="Norad" step="0.01" min="0"/>
-<input type="number" id="doseVasop" placeholder="Vasop" step="0.01" min="0"/>
+<input type="number" id="doseVasop" placeholder="Vasop (U/min)" step="0.01" min="0"/>
 <input type="number" id="doseDobu" placeholder="Dobu" step="0.1" min="0"/>
 <input type="number" id="doseNitro" placeholder="Nitro" step="0.01" min="0"/>
 <input type="number" id="doseNitrop" placeholder="Nitrop" step="0.01" min="0"/>
@@ -301,13 +331,14 @@ select.st-nao{color:var(--muted)}
 
 <div class="field"><span class="strong">Respiratório</span>
 <div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="respVM"/> VM</label>
-<label class="checkbox-label"><input type="checkbox" id="respEspont"/> Espontâneo</label>
+<label class="checkbox-label"><input type="radio" name="resp" id="respVM" data-toggle="vmParams"/> VM</label>
+<label class="checkbox-label"><input type="radio" name="resp" id="respEspont"/> Espontâneo</label>
+<span class="sep"></span>
 <label class="checkbox-label"><input type="checkbox" id="respO2"/> O₂ suplementar</label>
 <label class="checkbox-label"><input type="checkbox" id="respTraq"/> Traqueostomia</label>
 </div>
 <div id="vmParams" style="display:none" class="subsection">
-<label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="vmRotina"/> Bons parâmetros ventilatórios (não detalhar)</label>
+<label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="vmRotina" data-hide="vmParamsDetalhe"/> Bons parâmetros ventilatórios (não detalhar)</label>
 <div id="vmParamsDetalhe" style="margin-top:10px">
 <div class="grid-3">
 <select id="vmModo"><option value="VCV">VCV</option><option value="PCV">PCV</option><option value="PS">PS</option></select>
@@ -347,7 +378,7 @@ select.st-nao{color:var(--muted)}
 <div class="field"><label>Sangramento estimado (mL)</label><input type="number" id="sangramentoEst" placeholder="Ex: 500" min="0"/></div>
 <div class="field" style="display:flex;align-items:center;margin-top:24px"><label class="checkbox-label"><input type="checkbox" id="sangramentoNM"/> Não mensurável</label></div>
 </div>
-<label class="checkbox-label" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="transfusaoChk"/> Transfusão realizada</label>
+<label class="checkbox-label" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="transfusaoChk" data-toggle="transfusaoDet"/> Transfusão realizada</label>
 <div id="transfusaoDet" style="display:none" class="subsection">
 <div class="grid-3">
 <input type="number" id="qtyCH" placeholder="CH (un)" min="0"/>
@@ -369,20 +400,23 @@ select.st-nao{color:var(--muted)}
 <details class="card" open>
 <summary><span class="badge r">R</span> Recomendação<span class="chev">▶</span></summary>
 <div class="section-content">
+<div class="hint" style="margin:0 0 12px">Itens marcados automaticamente a partir da Avaliação podem ser desmarcados livremente.</div>
 <div class="field"><label>Transporte — condições</label><div class="checkbox-group">
 <label class="checkbox-label"><input type="checkbox" id="monitContinua"/> Monitorização contínua</label>
 <label class="checkbox-label"><input type="checkbox" id="usoVasoTransp"/> Drogas vasoativas em bomba</label>
 </div></div>
 
 <div class="field"><label>Transporte — dispositivos</label><div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="dispAVP"/> Acesso venoso periférico</label>
-<label class="checkbox-label"><input type="checkbox" id="dispCVC"/> CVC</label>
-<label class="checkbox-label"><input type="checkbox" id="dispPAI"/> PAI</label>
+<label class="checkbox-label"><input type="checkbox" id="dispAVP" data-toggle="dispAVPwrap dispDetalhes"/> Acesso venoso periférico</label>
+<label class="checkbox-label"><input type="checkbox" id="dispCVC" data-toggle="dispCVCwrap dispDetalhes"/> CVC</label>
+<label class="checkbox-label"><input type="checkbox" id="dispPAI" data-toggle="dispPAIwrap dispDetalhes"/> PAI</label>
+<label class="checkbox-label"><input type="checkbox" id="dispTOT"/> Tubo orotraqueal</label>
+<label class="checkbox-label"><input type="checkbox" id="dispTraq"/> Traqueostomia</label>
 <label class="checkbox-label"><input type="checkbox" id="dispSVD"/> Sonda vesical</label>
 <label class="checkbox-label"><input type="checkbox" id="dispSNG"/> SNG/SOG</label>
-<label class="checkbox-label"><input type="checkbox" id="dispDreno"/> Dreno(s)</label>
+<label class="checkbox-label"><input type="checkbox" id="dispDreno" data-toggle="dispDrenoWrap dispDetalhes"/> Dreno(s)</label>
 <label class="checkbox-label"><input type="checkbox" id="dispCatPerid"/> Cateter peridural</label>
-<label class="checkbox-label"><input type="checkbox" id="dispOutrosChk"/> Outros</label>
+<label class="checkbox-label"><input type="checkbox" id="dispOutrosChk" data-toggle="dispOutrosWrap dispDetalhes"/> Outros</label>
 </div>
 <div id="dispDetalhes" style="display:none" class="subsection">
 <div class="grid-3">
@@ -397,35 +431,37 @@ select.st-nao{color:var(--muted)}
 
 <div class="grid">
 <div class="field"><label>Nível de consciência</label><div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" value="sedado" class="sedacao"/> Sedado(a)</label>
-<label class="checkbox-label"><input type="checkbox" value="despertando" class="sedacao"/> Despertando</label>
-<label class="checkbox-label"><input type="checkbox" value="acordado" class="sedacao"/> Acordado(a)</label>
+<label class="checkbox-label"><input type="radio" name="consc" id="conscSedado" value="sedado" class="sedacao"/> Sedado(a)</label>
+<label class="checkbox-label"><input type="radio" name="consc" id="conscDesp" value="despertando" class="sedacao"/> Despertando</label>
+<label class="checkbox-label"><input type="radio" name="consc" id="conscAcordado" value="acordado" class="sedacao"/> Acordado(a)</label>
 </div></div>
 <div class="field"><label>Ventilação</label><div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" value="VM" class="ventilacao"/> VM</label>
-<label class="checkbox-label"><input type="checkbox" value="Espontânea" class="ventilacao"/> Espontânea</label>
-<label class="checkbox-label"><input type="checkbox" value="O₂ suplementar" class="ventilacao"/> O₂ suplementar</label>
+<label class="checkbox-label"><input type="radio" name="vent" id="ventVM"/> VM</label>
+<label class="checkbox-label"><input type="radio" name="vent" id="ventEsp"/> Espontânea</label>
+<span class="sep"></span>
+<label class="checkbox-label"><input type="checkbox" id="ventO2"/> O₂ suplementar</label>
 </div></div>
 </div>
 <div class="field"><label>Observações / Recomendações</label><textarea id="observacoes" placeholder="Cuidados especiais, pendências, metas..."></textarea></div>
 <div class="actions">
-<button class="primary" id="btnGerar">Gerar relatório</button>
-<button class="secondary" id="btnCopiar">Copiar</button>
-<button class="secondary" id="btnPDF">PDF</button>
-<button class="secondary" id="btnNovo">Novo</button>
+<button class="primary" data-acao="gerar" data-painel="sbar">Gerar e copiar</button>
+<button class="secondary" data-acao="pdf" data-painel="sbar">PDF</button>
+<button class="secondary" data-acao="limpar" data-painel="sbar">Limpar</button>
 </div>
+<div class="hint">Atalho: Ctrl/⌘ + Enter. Depois de gerado, o relatório se atualiza sozinho conforme você edita.</div>
 </div>
 </details>
 
 <h2>Relatório</h2>
-<div id="resultado"><div class="resultado-vazio">Clique em "Gerar relatório"</div></div>
+<div id="resultado" class="resultado"><div class="resultado-vazio">Clique em "Gerar e copiar"</div></div>
 
 </div><!-- /tab-sbar -->
 
-<div id="tab-evolucao" class="tabpanel" style="display:none">
+<!-- ============================ EVOLUÇÃO ============================ -->
+<div id="tab-ev" class="tabpanel" style="display:none">
 
 <div class="block">
-<h3>Identificação</h3>
+<div class="block-head"><h3>Identificação</h3><button type="button" class="secondary small" id="evImportar">⇩ Importar do SBAR</button></div>
 <div class="grid">
 <div class="field"><label>Nome do paciente</label><input id="evNome" type="text" placeholder="Ex: Maria Souza"/></div>
 <div class="field"><label>Sexo, idade e altura</label><div class="inline"><select id="evSexo"><option value="">Sexo</option><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select><input id="evIdade" type="number" placeholder="Idade" min="0" max="120"/><input id="evAltura" type="number" placeholder="Altura (cm)" min="100" max="220"/></div></div>
@@ -445,46 +481,37 @@ select.st-nao{color:var(--muted)}
 <div class="block">
 <h3>Dispositivos e cateteres</h3>
 <div id="evDispList"></div>
-<button type="button" class="secondary rep-add" id="evAddDisp">+ Adicionar dispositivo</button>
+<button type="button" class="secondary rep-add small" data-add="disp">+ Adicionar dispositivo</button>
 </div>
 
 <div class="block">
 <h3>Antibióticos</h3>
 <div id="evAtbList"></div>
-<button type="button" class="secondary rep-add" id="evAddAtb">+ Adicionar antibiótico</button>
+<button type="button" class="secondary rep-add small" data-add="atb">+ Adicionar antibiótico</button>
 </div>
 
 <div class="block">
 <h3>Culturas</h3>
 <div id="evCultList"></div>
-<button type="button" class="secondary rep-add" id="evAddCult">+ Adicionar cultura</button>
+<button type="button" class="secondary rep-add small" data-add="cult">+ Adicionar cultura</button>
 </div>
 
 <div class="block bundle">
 <h3>Profilaxias e cuidados</h3>
-<div class="bundle-grid">
-<div class="bundle-row"><label>Profilaxia de TEV</label><select id="evBTev" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Profilaxia de úlcera de estresse</label><select id="evBUlcera" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Controle glicêmico</label><select id="evBGlic" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Cabeceira elevada (≥30°)</label><select id="evBCabeceira" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Analgesia prescrita + resgate</label><select id="evBAnalg" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Antiemético prescrito</label><select id="evBAntiem" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Controle de temperatura / normotermia</label><select id="evBTemp" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Antibiótico em dia / repique</label><select id="evBAtb" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Balanço / reposição volêmica</label><select id="evBBalanco" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Dieta definida (zero / progressão)</label><select id="evBDieta" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
-<div class="bundle-row"><label>Cuidados oculares / sedação se IOT</label><select id="evBOcular" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>
+<div class="bundle-grid" id="evBundleGrid"></div>
 </div>
+
+<div class="block">
+<div class="block-head" style="margin:0"><h3>Exame por sistemas</h3><button type="button" class="secondary small" id="evTodosNormais">Marcar pendentes como normais</button></div>
+<div class="hint">Cada sistema só entra na evolução com status. "Normal" gera o texto padrão; "Alterado" usa só o que você preencher; "Não avaliado" registra isso explicitamente. Digitar num campo marca "Alterado" sozinho.</div>
 </div>
 
 <details class="card" open>
-<summary>Neurológico<span class="chev">▶</span></summary>
+<summary>Neurológico<span class="st-chip" id="chip_neuro"></span><span class="chev">▶</span></summary>
 <div class="section-content">
-<div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="evNeuroSA"/> Sem alterações</label>
-<label class="checkbox-label"><input type="checkbox" id="evNeuroIntubado"/> Intubado em sedoanalgesia contínua</label>
-</div>
-<div id="evNeuroDet" class="grid" style="margin-top:10px">
+<div class="seg" data-sis="neuro"></div>
+<div class="sis-opts"><label class="checkbox-label"><input type="checkbox" id="evNeuroIntubado" data-toggle="evSedaWrap"/> Intubado em sedoanalgesia contínua</label></div>
+<div id="evNeuroDet" class="grid">
 <div class="field"><label>RASS / sedação</label><input id="evNeuroRass" type="text" placeholder="Ex: RASS 0"/></div>
 <div class="field"><label>Glasgow / pupilas</label><input id="evNeuroGlasgow" type="text" placeholder="Ex: ECG 15, isocóricas"/></div>
 <div class="field"><label>Dor (0–10)</label><input id="evNeuroDor" type="text" placeholder="Ex: 3"/></div>
@@ -498,10 +525,10 @@ select.st-nao{color:var(--muted)}
 </details>
 
 <details class="card" open>
-<summary>Hemodinâmico<span class="chev">▶</span></summary>
+<summary>Hemodinâmico<span class="st-chip" id="chip_hemo"></span><span class="chev">▶</span></summary>
 <div class="section-content">
-<label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="evHemoSA"/> Sem alterações</label>
-<div id="evHemoDet" style="margin-top:10px">
+<div class="seg" data-sis="hemo"></div>
+<div id="evHemoDet">
 <div class="grid">
 <div class="field"><label>PA / FC / ritmo</label><input id="evHemoPA" type="text" placeholder="Ex: 120x70, FC 80, sinusal"/></div>
 <div class="field"><label>Lactato / perfusão</label><input id="evHemoLactato" type="text" placeholder="Ex: lactato 1,8"/></div>
@@ -510,21 +537,22 @@ select.st-nao{color:var(--muted)}
 <label>Drogas vasoativas</label>
 <div id="evVasoList"></div>
 </div>
-<div class="field"><label>Observações</label><input id="evHemoObs" type="text" placeholder=""/></div>
+<div class="field" style="margin-top:10px"><label>Observações</label><input id="evHemoObs" type="text" placeholder="Ex: ausculta, TEC, extremidades"/></div>
 </div>
 </div>
 </details>
 
 <details class="card" open>
-<summary>Respiratório<span class="chev">▶</span></summary>
+<summary>Respiratório<span class="st-chip" id="chip_resp"></span><span class="chev">▶</span></summary>
 <div class="section-content">
-<div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" id="evRespSA"/> Sem alterações</label>
-<label class="checkbox-label"><input type="checkbox" id="evRespVM"/> Intubado / em ventilação mecânica</label>
+<div class="seg" data-sis="resp"></div>
+<div class="sis-opts"><label class="checkbox-label"><input type="checkbox" id="evRespVM" data-toggle="evVMParams" data-hide="evRespSuporteWrap"/> Intubado / em ventilação mecânica</label></div>
+<div id="evRespDet">
+<div class="grid" id="evRespSuporteWrap">
+<div class="field"><label>Suporte</label><select id="evRespSuporte"><option value="">Selecione</option><option>ar ambiente</option><option>O₂ suplementar</option><option>cateter nasal de alto fluxo</option><option>VNI</option></select></div>
 </div>
-<div id="evRespDet" style="margin-top:10px">
+<div id="evVMParams" style="display:none">
 <div class="grid">
-<div class="field"><label>Suporte</label><select id="evRespSuporte"><option value="">Selecione</option><option>ar ambiente</option><option>O₂ suplementar</option><option>VNI</option><option>ventilação mecânica</option></select></div>
 <div class="field"><label>Modo ventilatório</label><select id="evVMmodo"><option value="">—</option><option>VCV</option><option>PCV</option><option>PSV</option><option>SIMV</option></select></div>
 </div>
 <div class="grid-3">
@@ -534,36 +562,39 @@ select.st-nao{color:var(--muted)}
 <div class="field"><label>P. pico (cmH₂O)</label><input id="evPpico" type="text" inputmode="decimal" placeholder="Ex: 26"/></div>
 <div class="field"><label>Volume corrente (mL)</label><input id="evVt" type="text" inputmode="decimal" placeholder="Ex: 420"/></div>
 </div>
+</div>
 <div class="grid-3">
 <div class="field"><label>FiO₂ (%)</label><input id="evRespFiO2" type="text" inputmode="decimal" placeholder="Ex: 40"/></div>
 <div class="field"><label>SpO₂ (%)</label><input id="evRespSpo2" type="text" inputmode="decimal" placeholder="Ex: 97"/></div>
 </div>
 <div id="evVentInfo" class="vent-info"></div>
-<input id="evRespObs" type="text" placeholder="Observações (secreção, desmame...)" style="margin-top:8px"/>
+<input id="evRespObs" type="text" placeholder="Observações (ausculta, secreção, desmame...)" style="margin-top:8px"/>
 </div>
 </div>
 </details>
 
 <details class="card" open>
-<summary>Renal / metabólico<span class="chev">▶</span></summary>
+<summary>Renal / metabólico<span class="st-chip" id="chip_renal"></span><span class="chev">▶</span></summary>
 <div class="section-content">
-<label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="evRenalSA"/> Sem alterações</label>
-<div id="evRenalDet" class="grid" style="margin-top:10px">
+<div class="seg" data-sis="renal"></div>
+<div class="grid" style="margin-bottom:10px">
+<div class="field"><label>Entradas (mL)</label><input id="evRenalBalPos" type="text" inputmode="decimal" placeholder="Ex: 2400"/></div>
+<div class="field"><label>Saídas (mL)</label><input id="evRenalBalNeg" type="text" inputmode="decimal" placeholder="Ex: 1800"/></div>
+</div>
+<div id="evRenalDet" class="grid">
 <div class="field"><label>Diurese</label><input id="evRenalDiurese" type="text" placeholder="Ex: 0,8 mL/kg/h"/></div>
 <div class="field"><label>Função renal / eletrólitos</label><input id="evRenalLabs" type="text" placeholder="Ex: Cr 1,0 / K 4,2"/></div>
-<div class="field"><label>Balanço positivo (mL)</label><input id="evRenalBalPos" type="text" inputmode="decimal" placeholder="Ex: 1200"/></div>
-<div class="field"><label>Balanço negativo (mL)</label><input id="evRenalBalNeg" type="text" inputmode="decimal" placeholder="Ex: 800"/></div>
 <div class="field"><label>Glicemia</label><input id="evRenalGlic" type="text" placeholder="Ex: 130 mg/dL"/></div>
 </div>
 </div>
 </details>
 
 <details class="card" open>
-<summary>Abdome<span class="chev">▶</span></summary>
+<summary>Abdome<span class="st-chip" id="chip_abd"></span><span class="chev">▶</span></summary>
 <div class="section-content">
-<label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="evAbdSA"/> Sem alterações</label>
-<div id="evAbdDet" class="grid" style="margin-top:10px">
-<div class="field"><label>Exame do abdome</label><input id="evAbdExame" type="text" placeholder="Ex: flácido, indolor, RHA+"/></div>
+<div class="seg" data-sis="abd"></div>
+<div id="evAbdDet" class="grid">
+<div class="field"><label>Exame do abdome</label><input id="evAbdExame" type="text" placeholder="Ex: distendido, doloroso em FID, RHA diminuídos"/></div>
 <div class="field"><label>Observações</label><input id="evAbdObs" type="text" placeholder=""/></div>
 </div>
 </div>
@@ -617,13 +648,13 @@ select.st-nao{color:var(--muted)}
 </details>
 
 <details class="card" open>
-<summary>Infeccioso<span class="chev">▶</span></summary>
+<summary>Infeccioso<span class="st-chip" id="chip_inf"></span><span class="chev">▶</span></summary>
 <div class="section-content">
-<label class="checkbox-label" style="display:inline-flex"><input type="checkbox" id="evInfSA"/> Sem alterações</label>
-<div id="evInfDet" class="grid" style="margin-top:10px">
-<div class="field"><label>Temperatura</label><input id="evInfTemp" type="text" placeholder="Ex: 36,8 °C / afebril"/></div>
-<div class="field"><label>Foco / culturas</label><input id="evInfFoco" type="text" placeholder="Ex: sem foco infeccioso"/></div>
-<div class="field"><label>Hb / plaquetas / outros labs</label><input id="evInfLabs" type="text" placeholder="Ex: Hb 10,5 / plaq 180mil"/></div>
+<div class="seg" data-sis="inf"></div>
+<div id="evInfDet" class="grid">
+<div class="field"><label>Temperatura</label><input id="evInfTemp" type="text" placeholder="Ex: Tax 38,2 °C"/></div>
+<div class="field"><label>Foco / culturas</label><input id="evInfFoco" type="text" placeholder="Ex: suspeita de foco abdominal"/></div>
+<div class="field"><label>Hb / plaquetas / outros labs</label><input id="evInfLabs" type="text" placeholder="Ex: leuco 18 mil, PCR 210"/></div>
 </div>
 </div>
 </details>
@@ -652,102 +683,227 @@ select.st-nao{color:var(--muted)}
 <div class="field"><label>Hemodinâmico (geral)</label><select id="evAvHemo"><option value="">—</option><option value="estavel_sem">Estável sem DVA</option><option value="instavel">Instável às custas de DVA</option></select></div>
 <div class="field"><label>Respiratório (geral)</label><select id="evAvResp"><option value="">—</option><option value="vm">Ventilação mecânica</option><option value="espontanea">Ventilação espontânea</option><option value="ir">Insuficiência respiratória</option></select></div>
 </div>
+<div class="hint" style="margin-top:0">Preenchidos automaticamente a partir do exame por sistemas; podem ser trocados.</div>
 <div class="field" style="margin-top:14px"><label>Outros (avaliação)</label><input id="evAvOutros" type="text" placeholder="Ex: disfunção renal em piora, parâmetros infecciosos em elevação"/></div>
 <div class="field" style="margin-top:14px"><label>Conduta</label><textarea id="evConduta" placeholder="Condutas, ajustes, metas..."></textarea></div>
 <div class="field"><label>Pendências</label><textarea id="evPendencias" placeholder="Contato com equipe cirúrgica, exames, regulação de leito..."></textarea></div>
 <div class="actions">
-<button class="primary" id="evBtnGerar">Gerar evolução</button>
-<button class="secondary" id="evBtnCopiar">Copiar</button>
-<button class="secondary" id="evBtnPDF">PDF</button>
-<button class="secondary" id="evBtnNovo">Novo</button>
+<button class="primary" data-acao="gerar" data-painel="ev">Gerar e copiar</button>
+<button class="secondary" data-acao="pdf" data-painel="ev">PDF</button>
+<button class="secondary" data-acao="limpar" data-painel="ev">Limpar</button>
 </div>
+<div class="hint">Atalho: Ctrl/⌘ + Enter.</div>
 </div>
 
 <h2>Evolução</h2>
-<div id="evResultado"><div class="resultado-vazio">Clique em "Gerar evolução"</div></div>
+<div id="evResultado" class="resultado"><div class="resultado-vazio">Clique em "Gerar e copiar"</div></div>
 
-</div><!-- /tab-evolucao -->
+</div><!-- /tab-ev -->
 </div>
+
+<div id="toast" class="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+/* =====================================================================
+   UTILITÁRIOS
+   ===================================================================== */
 const $=id=>document.getElementById(id);
-const show=el=>{if(el)el.style.display='block'};
+const show=el=>{if(el)el.style.display=''};
 const hide=el=>{if(el)el.style.display='none'};
+const vis=(el,on)=>on?show(el):hide(el);
 const checked=id=>$(id)?.checked||false;
 const val=id=>$(id)?.value?.trim()||'';
-let textoGerado='';
+const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
+const ponto=t=>/[.!?]$/.test(t)?t:t+'.';
+/* Junta partes de um sistema numa linha "Nome: a; b; c." (vazio se nada) */
+const linhaSis=(nome,partes)=>{const p=partes.filter(Boolean);return p.length?nome+': '+p.join('; ')+'.':'';};
 
-/* ---------- Concordância de gênero ----------
-   g(masc, fem): devolve a forma feminina quando o sexo é feminino,
-   caso contrário usa o masculino (padrão genérico quando não informado). */
-function g(m,f){return val('sexo')==='feminino'?f:m;}
+/* Concordância de gênero (SBAR e Evolução) */
+const g=(m,f)=>val('sexo')==='feminino'?f:m;
+const gEv=(m,f)=>val('evSexo')==='feminino'?f:m;
 
-function initUI(){
-$('origem').addEventListener('change',()=>{const v=val('origem');(v==='uti'||v==='emergencia')?show($('origemDetalhes')):hide($('origemDetalhes'));atualizaInducao()});
-$('drogasOrigemOutrosChk').addEventListener('change',e=>e.target.checked?show($('drogasOrigemOutros')):hide($('drogasOrigemOutros')));
-$('semComorb').addEventListener('change',e=>{if(e.target.checked)document.querySelectorAll('.comorb').forEach(cb=>cb.checked=false)});
-$('comorbOutrosChk').addEventListener('change',e=>e.target.checked?show($('comorbOutrosTxt')):hide($('comorbOutrosTxt')));
-$('bloqueioNeuro').addEventListener('change',e=>e.target.checked?show($('neuroeixoOpcoes')):hide($('neuroeixoOpcoes')));
-$('raqui').addEventListener('change',e=>e.target.checked?show($('raquiDetalhes')):hide($('raquiDetalhes')));
-$('peridural').addEventListener('change',e=>e.target.checked?show($('periduralDetalhes')):hide($('periduralDetalhes')));
-$('analgVenOutros').addEventListener('change',e=>e.target.checked?show($('analgVenOutrosTxt')):hide($('analgVenOutrosTxt')));
-$('analgBloqPerif').addEventListener('change',e=>e.target.checked?show($('analgBloqPerifTxt')):hide($('analgBloqPerifTxt')));
-$('monOutrosChk').addEventListener('change',e=>e.target.checked?show($('monOutrosTxt')):hide($('monOutrosTxt')));
-$('hemoInstavel').addEventListener('change',e=>{if(e.target.checked){show($('hemoInstDet'));$('hemoEstavel').checked=false}else hide($('hemoInstDet'))});
-$('hemoEstavel').addEventListener('change',e=>{if(e.target.checked){$('hemoInstavel').checked=false;hide($('hemoInstDet'))}});
-$('usoVaso').addEventListener('change',e=>e.target.checked?show($('vasoDet')):hide($('vasoDet')));
-$('vasoOutrosChk').addEventListener('change',e=>e.target.checked?show($('vasoOutrosTxt')):hide($('vasoOutrosTxt')));
-$('respVM').addEventListener('change',e=>e.target.checked?show($('vmParams')):hide($('vmParams')));
-$('vmRotina').addEventListener('change',e=>e.target.checked?hide($('vmParamsDetalhe')):show($('vmParamsDetalhe')));
-$('transfusaoChk').addEventListener('change',e=>e.target.checked?show($('transfusaoDet')):hide($('transfusaoDet')));
-
-/* Indução só aparece com AG balanceada ou TIVA, e some se o paciente já chegou intubado */
-const atualizaInducao=()=>{
-  const veio=(val('origem')==='uti'||val('origem')==='emergencia')&&checked('chegaIntubado');
-  const fez=checked('agBalanceada')||checked('tiva');
-  (fez&&!veio)?show($('inducaoCampos')):hide($('inducaoCampos'));
-};
-['agBalanceada','tiva','chegaIntubado'].forEach(id=>$(id).addEventListener('change',atualizaInducao));
-$('inducaoRotina').addEventListener('change',e=>e.target.checked?hide($('inducaoDetalhes')):show($('inducaoDetalhes')));
-
-/* Dispositivos de transporte */
-const dispMap=[['dispAVP','dispAVPwrap'],['dispCVC','dispCVCwrap'],['dispPAI','dispPAIwrap'],['dispDreno','dispDrenoWrap'],['dispOutrosChk','dispOutrosWrap']];
-const atualizaDisp=()=>{
-  dispMap.forEach(([chk,wrap])=>checked(chk)?show($(wrap)):hide($(wrap)));
-  const algum=['dispAVP','dispCVC','dispPAI','dispSVD','dispSNG','dispDreno','dispCatPerid','dispOutrosChk'].some(checked);
-  algum?show($('dispDetalhes')):hide($('dispDetalhes'));
-};
-['dispAVP','dispCVC','dispPAI','dispSVD','dispSNG','dispDreno','dispCatPerid','dispOutrosChk'].forEach(id=>$(id).addEventListener('change',atualizaDisp));
-
-setDefaults();
+/* Minúscula só na 1ª letra, e só se não for sigla (preserva IAM, DPOC, CPRE, O₂...) */
+function lc(t){
+if(!t)return t;
+if(/^\S[^a-zà-ÿ\s]/.test(t))return t;
+return t.charAt(0).toLowerCase()+t.slice(1);
+}
+function num(v){if(!v)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;}
+const p2=n=>String(n).padStart(2,'0');
+function agoraLocal(){const n=new Date();return n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate())+'T'+p2(n.getHours())+':'+p2(n.getMinutes());}
+function hojeISO(){return (val('evDataHora')||agoraLocal()).slice(0,10);}
+function fmtData(v){if(!v)return '';const s=v.split('-');return s.length===3?s[2]+'/'+s[1]+'/'+s[0]:v;}
+function fmtDataHora(v){
+if(!v)return '';
+const d=new Date(v);
+if(isNaN(d))return v;
+return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes());
 }
 
-function setDefaults(){
-if($('monitorPadrao'))$('monitorPadrao').checked=true;
-if($('hemoEstavel'))$('hemoEstavel').checked=true;
-if($('vmVc')&&!val('vmVc'))$('vmVc').value=500;
-if($('vmFr')&&!val('vmFr'))$('vmFr').value=12;
-if($('vmFiO2')&&!val('vmFiO2'))$('vmFiO2').value='0,5';
-if($('vmPeep')&&!val('vmPeep'))$('vmPeep').value=5;
-if($('vmDelta')&&!val('vmDelta'))$('vmDelta').value='<15';
-if($('cormack')&&!val('cormack'))$('cormack').value='I';
-if($('rima')&&!val('rima'))$('rima').value=20;
+/* Limpa um painel: checkbox/radio desmarcado, select volta à opção padrão, campos reabilitados */
+function limpaCampos(root){
+root.querySelectorAll('input,select,textarea').forEach(el=>{
+el.disabled=false;delete el.dataset.auto;
+if(el.type==='checkbox'||el.type==='radio')el.checked=el.defaultChecked;
+else if(el.tagName==='SELECT'){const d=Array.from(el.options).find(o=>o.defaultSelected)||el.options[0];el.value=d?d.value:'';}
+else el.value='';
+});
+}
+
+function toast(msg,tipo){
+const t=$('toast');
+t.textContent=msg;t.className='toast show'+(tipo?' '+tipo:'');
+clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',2800);
+}
+
+async function copiarTexto(t){
+try{await navigator.clipboard.writeText(t);return true;}
+catch(e){
+const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+ta.remove();return ok;
+}
+}
+
+/* PDF com quebra de página; converte símbolos que a fonte padrão do jsPDF não tem */
+function paraPDF(t){
+return t
+.replace(/₀/g,'0').replace(/₂/g,'2').replace(/₃/g,'3').replace(/²/g,'2')
+.replace(/−/g,'-').replace(/·/g,'-').replace(/≈/g,'~')
+.replace(/Δ/g,'Delta ')
+.replace(/⚠/g,'[!]').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/°/g,' graus')
+.replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+}
+function salvaPDF(texto,arquivo){
+const{jsPDF}=window.jspdf;
+const doc=new jsPDF();
+doc.setFont('courier');doc.setFontSize(10);
+const lh=4.6,top=15,bottom=doc.internal.pageSize.getHeight()-15;
+let y=top;
+doc.splitTextToSize(paraPDF(texto),180).forEach(l=>{
+if(y>bottom){doc.addPage();y=top;}
+doc.text(l,15,y);y+=lh;
+});
+doc.save(arquivo);
+}
+
+/* =====================================================================
+   MOSTRAR/ESCONDER DECLARATIVO
+   data-toggle="id1 id2": alvo visível se QUALQUER controlador estiver marcado
+   data-hide="id":        alvo escondido se o controlador estiver marcado
+   ===================================================================== */
+function syncToggles(){
+const mapa=new Map();
+const reg=(t,tipo,el)=>{if(!mapa.has(t))mapa.set(t,{s:[],h:[]});mapa.get(t)[tipo].push(el);};
+document.querySelectorAll('[data-toggle],[data-hide]').forEach(el=>{
+(el.dataset.toggle||'').split(/\s+/).filter(Boolean).forEach(t=>reg(t,'s',el));
+(el.dataset.hide||'').split(/\s+/).filter(Boolean).forEach(t=>reg(t,'h',el));
+});
+mapa.forEach((v,t)=>vis($(t),(v.s.length?v.s.some(e=>e.checked):true)&&!v.h.some(e=>e.checked)));
+}
+
+/* Botões de opção desmarcáveis: clicar de novo na opção marcada desmarca */
+function initRadiosDesmarcaveis(){
+document.addEventListener('pointerdown',e=>{
+const lab=e.target.closest('label');
+const r=lab?lab.querySelector('input[type=radio]'):(e.target.type==='radio'?e.target:null);
+if(r)r.dataset.prev=r.checked?'1':'';
+},true);
+document.addEventListener('click',e=>{
+const r=e.target;
+if(r.type!=='radio')return;
+if(r.dataset.prev==='1'){r.checked=false;delete r.dataset.auto;r.dispatchEvent(new Event('change',{bubbles:true}));}
+r.dataset.prev='';
+});
+}
+
+/* =====================================================================
+   REGRAS AUTOMÁTICAS (A → R no SBAR; sistemas → avaliação na Evolução)
+   Agem só na transição da fonte: quando a fonte liga, marcam o alvo;
+   quando desliga, desmarcam só se foram elas que marcaram.
+   Mexer manualmente no alvo apaga a marca "auto".
+   ===================================================================== */
+const REGRAS=[];
+const regra=(alvo,fonte,valor)=>REGRAS.push({alvo,fonte,valor,prev:false});
+function setAuto(el,on,valor){
+if(!el)return;
+if(el.tagName==='SELECT'){
+if(on){if(!el.value){el.value=valor;el.dataset.auto='1';}}
+else if(el.dataset.auto==='1'){if(el.value===valor)el.value='';delete el.dataset.auto;}
+return;
+}
+if(on){if(!el.checked){el.checked=true;el.dataset.auto='1';}}
+else if(el.dataset.auto==='1'){el.checked=false;delete el.dataset.auto;}
+}
+function aplicaRegras(){
+REGRAS.forEach(r=>{const cur=!!r.fonte();if(cur!==r.prev){setAuto($(r.alvo),cur,r.valor);r.prev=cur;}});
+}
+
+/* =====================================================================
+   SBAR
+   ===================================================================== */
+const veioIntubado=()=>['uti','emergencia'].includes(val('origem'))&&checked('chegaIntubado');
+const fezAG=()=>checked('agBalanceada')||checked('tiva');
+const temTraq=()=>checked('respTraq')||(fezAG()&&!veioIntubado()&&val('deviceType')==='traq');
+
+/* Drogas vasoativas do intraoperatório com dose e unidade correta */
+const VASO_DOSE={Noradrenalina:['doseNorad','mcg/kg/min'],Vasopressina:['doseVasop','U/min'],Dobutamina:['doseDobu','mcg/kg/min'],Nitroglicerina:['doseNitro','mcg/kg/min'],Nitroprussiato:['doseNitrop','mcg/kg/min']};
+function listaVasos(){
+const vasos=[];
+document.querySelectorAll('.vasoChk:checked').forEach(cb=>{
+const [id,un]=VASO_DOSE[cb.value]||[];
+const d=id?val(id):'';
+vasos.push(cb.value.toLowerCase()+(d?' '+d+' '+un:''));
+});
+if(checked('vasoOutrosChk')&&val('vasoOutrosTxt'))vasos.push(lc(val('vasoOutrosTxt')));
+return vasos;
+}
+const usaVaso=()=>checked('hemoInstavel')&&checked('usoVaso')&&listaVasos().length>0;
+
+function regrasSBAR(){
+regra('usoVasoTransp',usaVaso);
+regra('monitContinua',()=>checked('respVM')||usaVaso());
+regra('ventVM',()=>checked('respVM'));
+regra('ventEsp',()=>checked('respEspont'));
+regra('ventO2',()=>checked('respO2'));
+regra('conscSedado',()=>checked('respVM'));
+regra('dispTOT',()=>checked('respVM')&&!temTraq()&&val('deviceType')!=='ml');
+regra('dispTraq',temTraq);
+regra('dispPAI',()=>checked('monPAI'));
+regra('dispCVC',()=>checked('monPVC'));
+regra('dispCatPerid',()=>checked('bloqueioNeuro')&&checked('peridural')&&checked('periduralCateter'));
+}
+
+function initSBAR(){
+/* Comorbidades: itens, "Sem" e "Desconhecidas" se excluem */
+const limpaComorbs=()=>document.querySelectorAll('.comorb').forEach(cb=>cb.checked=false);
+$('semComorb').addEventListener('change',e=>{if(e.target.checked){limpaComorbs();$('comorbDesc').checked=false;}});
+$('comorbDesc').addEventListener('change',e=>{if(e.target.checked){limpaComorbs();$('semComorb').checked=false;}});
+document.querySelectorAll('.comorb').forEach(cb=>cb.addEventListener('change',e=>{if(e.target.checked){$('semComorb').checked=false;$('comorbDesc').checked=false;}}));
+regrasSBAR();
+setDefaultsSBAR();
+}
+
+function setDefaultsSBAR(){
+$('monitorPadrao').checked=true;
+$('hemoEstavel').checked=true;
+$('vmVc').value=500;$('vmFr').value=12;$('vmFiO2').value='0,5';$('vmPeep').value=5;$('vmDelta').value='<15';
+$('cormack').value='I';$('rima').value=20;
+}
+
+function uiSBAR(){
+vis($('origemDetalhes'),['uti','emergencia'].includes(val('origem')));
+vis($('inducaoCampos'),fezAG()&&!veioIntubado());
+['alergias','medicacoes'].forEach(id=>{const d=checked(id+'Desc');$(id).disabled=d;if(d)$(id).value='';});
 }
 
 function gerarSituacao(){
 const nome=val('nome')||'Paciente';
 const sexo=val('sexo');
-const idade=val('idade')?', '+val('idade')+' anos':'';
-const sexoTxt=sexo?', sexo '+sexo:'';
-const ident=nome+idade+sexoTxt;
-const motivo=val('motivo');
-const proc=val('procedimento');
+const ident=nome+(val('idade')?', '+val('idade')+' anos':'')+(sexo?', sexo '+sexo:'');
 const origem=val('origem');
-let origemTxt='';
-if(origem==='emergencia')origemTxt='proveniente do setor de emergência';
-if(origem==='enfermaria')origemTxt='proveniente da enfermaria';
-if(origem==='uti')origemTxt='proveniente da UTI';
+let origemTxt={emergencia:'proveniente do setor de emergência',enfermaria:'proveniente da enfermaria',uti:'proveniente da UTI'}[origem]||'';
 if(origem==='uti'||origem==='emergencia'){
 const conds=[];
 if(checked('chegaIntubado'))conds.push(g('intubado','intubada'));
@@ -755,572 +911,425 @@ if(checked('chegaVM'))conds.push('em ventilação mecânica');
 if(checked('chegaMonitorizado'))conds.push(g('monitorizado','monitorizada'));
 const drogas=[];
 document.querySelectorAll('.drogaOrigem:checked').forEach(cb=>drogas.push(cb.value.toLowerCase()));
-if(checked('drogasOrigemOutrosChk')&&val('drogasOrigemOutros'))drogas.push(val('drogasOrigemOutros').toLowerCase());
+if(checked('drogasOrigemOutrosChk')&&val('drogasOrigemOutros'))drogas.push(lc(val('drogasOrigemOutros')));
 if(drogas.length)conds.push('em uso de '+drogas.join(', '));
 if(conds.length)origemTxt+=', '+conds.join(', ');
 }
-let texto=ident;
-const detalhes=[];
-if(motivo)detalhes.push(g('internado','internada')+' por '+motivo.toLowerCase());
-if(proc)detalhes.push(g('submetido','submetida')+' a '+proc.toLowerCase());
-if(origemTxt)detalhes.push(origemTxt);
-if(detalhes.length)texto+=', '+detalhes.join(', ')+'.';else texto+='.';
-return texto;
+const det=[];
+if(val('motivo'))det.push(g('internado','internada')+' por '+lc(val('motivo')));
+if(val('procedimento'))det.push(g('submetido','submetida')+' a '+lc(val('procedimento')));
+if(origemTxt)det.push(origemTxt);
+return ident+(det.length?', '+det.join(', '):'')+'.';
 }
 
 function gerarBackground(){
-const lines=[];
-const asa=val('asa');
-if(asa)lines.push(asa+(checked('asaE')?' E':'')+'.');
-const peso=val('peso');
-const altura=val('altura');
-if(peso||altura)lines.push('Peso: '+(peso?peso+' kg':'não informado')+', Altura: '+(altura?altura+' cm':'não informada')+'.');
-if(checked('semComorb')){lines.push('Nega comorbidades.')}else{
-const comorbs=[];
-document.querySelectorAll('.comorb:checked').forEach(cb=>comorbs.push(cb.value));
-if(checked('comorbOutrosChk')&&val('comorbOutrosTxt'))comorbs.push(val('comorbOutrosTxt'));
-if(comorbs.length)lines.push('Comorbidades: '+comorbs.join(', ')+'.');else lines.push('Nega comorbidades.');
+const L=[];
+if(val('asa'))L.push(val('asa')+(checked('asaE')?' E':'')+'.');
+const peso=val('peso'),altura=val('altura');
+if(peso||altura)L.push('Peso: '+(peso?peso+' kg':'não informado')+', Altura: '+(altura?altura+' cm':'não informada')+'.');
+if(checked('comorbDesc'))L.push('Comorbidades: desconhecidas.');
+else{
+const c=[];
+document.querySelectorAll('.comorb:checked').forEach(cb=>{if(cb.id!=='comorbOutrosChk')c.push(cb.value);});
+if(checked('comorbOutrosChk')&&val('comorbOutrosTxt'))c.push(val('comorbOutrosTxt'));
+L.push(c.length?'Comorbidades: '+c.join(', ')+'.':'Nega comorbidades.');
 }
-const alerg=val('alergias');
-lines.push(alerg?'Alergias: '+alerg+'.':'Nega alergias.');
-const cirurg=val('cirurgias');
-lines.push(cirurg?'Cirurgias prévias: '+cirurg+'.':'Nega cirurgias prévias.');
-const meds=val('medicacoes');
-lines.push(meds?'Medicações em uso: '+meds+'.':'Nega medicações de uso contínuo.');
-const porte=val('tipoCirurgia');
-if(porte)lines.push('Cirurgia de '+porte+' porte.');
-return lines.join('\n');
+L.push(checked('alergiasDesc')?'Alergias: desconhecidas.':(val('alergias')?'Alergias: '+val('alergias')+'.':'Nega alergias.'));
+L.push(val('cirurgias')?'Cirurgias prévias: '+val('cirurgias')+'.':'Nega cirurgias prévias.');
+L.push(checked('medicacoesDesc')?'Medicações de uso contínuo: desconhecidas.':(val('medicacoes')?'Medicações em uso: '+val('medicacoes')+'.':'Nega medicações de uso contínuo.'));
+if(val('tipoCirurgia'))L.push('Cirurgia de '+val('tipoCirurgia')+' porte.');
+return L.join('\n');
 }
 
 function gerarAvaliacao(){
-const lines=[];
+const L=[];
 
-/* Técnica anestésica */
+/* Técnica */
 const tipos=[];
-if(checked('agBalanceada'))tipos.push('anestesia geral balanceada com sevoflurano');
+if(checked('agBalanceada'))tipos.push('anestesia geral balanceada com '+(val('agenteInal')||'sevoflurano'));
 if(checked('tiva'))tipos.push('anestesia venosa total');
 if(checked('sedacao'))tipos.push('sedação');
 const neuro=[];
 if(checked('raqui')){
-const nivel=val('raquiNivel');
-const agulha=val('raquiAgulha');
-const med=val('raquiMed');
-const dose=val('raquiDose');
-neuro.push('raquianestesia'+(nivel?' em '+nivel:'')+(agulha?' com agulha '+agulha:'')+(med?', '+med:'')+(dose?' '+dose:''));
+neuro.push('raquianestesia'+(val('raquiNivel')?' em '+val('raquiNivel'):'')+(val('raquiAgulha')?' com agulha '+val('raquiAgulha'):'')+(val('raquiMed')?', '+val('raquiMed'):'')+(val('raquiDose')?' '+val('raquiDose'):''));
 }
 if(checked('peridural')){
-const nivel=val('periduralNivel');
-const agulha=val('periduralAgulha');
-const med=val('periduralMed');
-const dose=val('periduralDose');
-const cat=checked('periduralCateter');
-neuro.push('peridural'+(nivel?' em '+nivel:'')+(agulha?' com agulha '+agulha:'')+(med?', '+med:'')+(dose?' '+dose:'')+(cat?', com passagem de cateter':''));
-const obsPerid=val('periduralObs');
-if(obsPerid)neuro.push(obsPerid);
+neuro.push('peridural'+(val('periduralNivel')?' em '+val('periduralNivel'):'')+(val('periduralAgulha')?' com agulha '+val('periduralAgulha'):'')+(val('periduralMed')?', '+val('periduralMed'):'')+(val('periduralDose')?' '+val('periduralDose'):'')+(checked('periduralCateter')?', com passagem de cateter':''));
+if(val('periduralObs'))neuro.push(val('periduralObs'));
 }
 if(checked('bloqueioNeuro')&&neuro.length)tipos.push('bloqueio de neuroeixo ('+neuro.join('; ')+')');
-if(tipos.length)lines.push('Realizada '+tipos.join(' associada a ')+'.');
+if(tipos.length)L.push('Realizada '+tipos.join(' associada a ')+'.');
 
 /* Monitorização */
-const monitor=[];
-if(checked('monitorPadrao')){
-monitor.push('ECG','SpO₂','capnografia');
-if(!checked('monPAI'))monitor.push('PNI');
-}
-if(checked('monTemp'))monitor.push('temperatura');
-if(checked('monPAI'))monitor.push('PAI');
-if(checked('monPVC'))monitor.push('PVC');
-if(checked('monBIS'))monitor.push('BIS');
-if(checked('monOutrosChk')&&val('monOutrosTxt'))monitor.push(val('monOutrosTxt'));
-if(monitor.length)lines.push('Monitorização: '+monitor.join(', ')+'.');
+const mon=[];
+if(checked('monitorPadrao')){mon.push('ECG','SpO₂','capnografia');if(!checked('monPAI'))mon.push('PNI');}
+if(checked('monTemp'))mon.push('temperatura');
+if(checked('monPAI'))mon.push('PAI');
+if(checked('monPVC'))mon.push('PVC');
+if(checked('monBIS'))mon.push('BIS');
+if(checked('monOutrosChk')&&val('monOutrosTxt'))mon.push(val('monOutrosTxt'));
+if(mon.length)L.push('Monitorização: '+mon.join(', ')+'.');
 
-/* Indução e via aérea (somente em AG balanceada ou TIVA) */
-const veioIntubado=(val('origem')==='uti'||val('origem')==='emergencia')&&checked('chegaIntubado');
-const fezAnestesiaGeral=checked('agBalanceada')||checked('tiva');
-if(veioIntubado){
-lines.push('Paciente '+g('admitido','admitida')+' já '+g('intubado','intubada')+', proveniente da '+(val('origem')==='uti'?'UTI':'emergência')+'.');
-}else if(fezAnestesiaGeral){
+/* Indução e via aérea */
+if(veioIntubado()){
+L.push('Paciente '+g('admitido','admitida')+' já '+g('intubado','intubada')+', proveniente da '+(val('origem')==='uti'?'UTI':'emergência')+'.');
+}else if(fezAG()){
 const device=val('deviceType');
 if(device==='traq'){
-lines.push('Paciente '+g('traqueostomizado','traqueostomizada')+'.');
+L.push('Paciente '+g('traqueostomizado','traqueostomizada')+'.');
 }else if(checked('inducaoRotina')){
-const via=device==='ml'?'colocação de máscara laríngea':'intubação '+(val('oroNaso')==='oro'?'orotraqueal':'nasotraqueal');
-lines.push('Indução anestésica e '+via+' sem intercorrências.');
+const via=device==='ml'?'colocação de máscara laríngea':'intubação '+(val('oroNaso')==='naso'?'nasotraqueal':'orotraqueal');
+L.push('Indução anestésica e '+via+' sem intercorrências.');
 }else{
-const corm=val('cormack');
-const tubo=val('tuboNum');
-const rima=val('rima');
-const oroNaso=val('oroNaso')==='oro'?'orotraqueal':'nasotraqueal';
-const aram=checked('aramado')?'aramado':'não aramado';
+const tubo=val('tuboNum'),rima=val('rima');
 const extras=[];
 if(checked('video'))extras.push('videolaringoscópio');
 if(checked('bougie'))extras.push('bougie');
 if(checked('vaDificil'))extras.push('via aérea difícil');
-if(device==='ml'){
-lines.push('Indução anestésica com máscara laríngea nº '+(tubo||'não informado')+(extras.length?', com uso de '+extras.join(', '):'')+'.');
-}else{
-lines.push('Indução anestésica com intubação '+oroNaso+', tubo '+(tubo?'nº '+tubo:'não informado')+', Cormack-Lehane '+corm+', rima glótica '+(rima?rima+' cm':'não informada')+', tubo '+aram+(extras.length?', com uso de '+extras.join(', '):'')+'.');
-}
-const obs=val('inducaoObs');
-if(obs)lines.push(obs+'.');
+const ext=extras.length?', com uso de '+extras.join(', '):'';
+if(device==='ml')L.push('Indução anestésica com máscara laríngea nº '+(tubo||'não informado')+ext+'.');
+else L.push('Indução anestésica com intubação '+(val('oroNaso')==='naso'?'nasotraqueal':'orotraqueal')+', tubo '+(tubo?'nº '+tubo:'não informado')+', Cormack-Lehane '+val('cormack')+', rima glótica '+(rima?rima+' cm':'não informada')+', tubo '+(checked('aramado')?'aramado':'não aramado')+ext+'.');
+if(val('inducaoObs'))L.push(ponto(val('inducaoObs')));
 }
 }
 
-/* Analgesia (venosa e bloqueio periférico; neuroeixo fica na Técnica) */
-const analg=[];
-const analgVen=[];
-document.querySelectorAll('.analgVen:checked').forEach(cb=>analgVen.push(cb.value.toLowerCase()));
-if(checked('analgVenOutros')&&val('analgVenOutrosTxt'))analgVen.push(val('analgVenOutrosTxt').toLowerCase());
-if(analgVen.length)analg.push('analgesia venosa com '+analgVen.join(', '));
-if(checked('analgBloqPerif')&&val('analgBloqPerifTxt'))analg.push(val('analgBloqPerifTxt').toLowerCase());
-if(analg.length)lines.push('Analgesia: '+analg.join(', ')+'.');
+/* Analgesia */
+const analg=[],ven=[];
+document.querySelectorAll('.analgVen:checked').forEach(cb=>ven.push(cb.value.toLowerCase()));
+if(checked('analgVenOutros')&&val('analgVenOutrosTxt'))ven.push(lc(val('analgVenOutrosTxt')));
+if(ven.length)analg.push('analgesia venosa com '+ven.join(', '));
+if(checked('analgBloqPerif')&&val('analgBloqPerifTxt'))analg.push(lc(val('analgBloqPerifTxt')));
+if(analg.length)L.push('Analgesia: '+analg.join(', ')+'.');
+
+/* Hemodinâmica */
 if(checked('hemoEstavel')){
-lines.push('Manteve-se hemodinamicamente estável durante o intraoperatório, sem necessidade de drogas vasoativas.');
+L.push('Manteve-se hemodinamicamente estável durante o intraoperatório, sem necessidade de drogas vasoativas.');
 }else if(checked('hemoInstavel')){
-const detalhes=[];
-if(checked('usoVaso')){
-const vasos=[];
-document.querySelectorAll('.vasoChk:checked').forEach(cb=>{
-const vaso=cb.value;
-let dose='';
-if(vaso==='Noradrenalina'&&val('doseNorad'))dose=' '+val('doseNorad')+' mcg/kg/min';
-if(vaso==='Vasopressina'&&val('doseVasop'))dose=' '+val('doseVasop')+' mcg/kg/min';
-if(vaso==='Dobutamina'&&val('doseDobu'))dose=' '+val('doseDobu')+' mcg/kg/min';
-if(vaso==='Nitroglicerina'&&val('doseNitro'))dose=' '+val('doseNitro')+' mcg/kg/min';
-if(vaso==='Nitroprussiato'&&val('doseNitrop'))dose=' '+val('doseNitrop')+' mcg/kg/min';
-vasos.push(vaso.toLowerCase()+dose);
-});
-if(checked('vasoOutrosChk')&&val('vasoOutrosTxt'))vasos.push(val('vasoOutrosTxt').toLowerCase());
-if(vasos.length)detalhes.push('uso de '+vasos.join(', '));
+const d=[];
+if(checked('usoVaso')){const v=listaVasos();if(v.length)d.push('uso de '+v.join(', '));}
+if(checked('hemoArritmia'))d.push('episódios de arritmia');
+if(val('hemoObs'))d.push(lc(val('hemoObs')));
+L.push('Instabilidade hemodinâmica no intraoperatório'+(d.length?': '+d.join(', '):'')+'.');
 }
-if(checked('hemoArritmia'))detalhes.push('episódios de arritmia');
-const obsHemo=val('hemoObs');
-if(obsHemo)detalhes.push(obsHemo.toLowerCase());
-lines.push('Instabilidade hemodinâmica no intraoperatório'+(detalhes.length?': '+detalhes.join(', '):'')+'.');
-}
+
+/* Respiratório */
 if(checked('respVM')){
-if(checked('vmRotina')){
-lines.push(g('Mantido','Mantida')+' em ventilação mecânica com bons parâmetros ventilatórios.');
+const viaTraq=checked('respTraq')?' via traqueostomia':'';
+if(checked('vmRotina'))L.push(g('Mantido','Mantida')+' em ventilação mecânica'+viaTraq+' com bons parâmetros ventilatórios.');
+else L.push(g('Mantido','Mantida')+' em ventilação mecânica'+viaTraq+' modo '+(val('vmModo')||'VCV')+', Vc '+(val('vmVc')||'500')+' mL, FR '+(val('vmFr')||'12')+' ipm, FiO₂ '+(val('vmFiO2')||'0,5')+', PEEP '+(val('vmPeep')||'5')+' cmH₂O, ΔP '+(val('vmDelta')||'<15')+' cmH₂O.');
+if(val('respInterc'))L.push(ponto(val('respInterc')));
 }else{
-const modo=val('vmModo')||'VCV';
-const vc=val('vmVc')||'500';
-const fr=val('vmFr')||'12';
-const fio2=val('vmFiO2')||'0,5';
-const peep=val('vmPeep')||'5';
-const delta=val('vmDelta')||'<15';
-lines.push(g('Mantido','Mantida')+' em ventilação mecânica modo '+modo+', Vc '+vc+' mL, FR '+fr+' ipm, FiO₂ '+fio2+', PEEP '+peep+' cmH₂O, ΔP '+delta+' cmH₂O.');
+const r=[];
+if(checked('respEspont'))r.push('ventilação espontânea');
+if(checked('respO2'))r.push('O₂ suplementar');
+if(checked('respTraq'))r.push('traqueostomia');
+if(r.length)L.push('Respiratório: '+r.join(', ')+'.');
 }
-const obsResp=val('respInterc');
-if(obsResp)lines.push(obsResp+'.');
-}else{
-const resp=[];
-if(checked('respEspont'))resp.push('ventilação espontânea');
-if(checked('respO2'))resp.push('O₂ suplementar');
-if(checked('respTraq'))resp.push('traqueostomia');
-if(resp.length)lines.push('Respiratório: '+resp.join(', ')+'.');
-}
-const aporte=val('aporteLiquidos');
-const diurese=val('diurese');
-if(aporte||diurese)lines.push('Balanço hídrico: aporte '+(aporte?aporte+' mL':'não registrado')+', diurese '+(diurese?diurese+' mL':'não registrada')+'.');
-const atb=val('antibiotico');
-if(atb){
-const rep=val('horarioRepique');
-lines.push('Antibiótico: '+atb+(rep?', repique previsto para '+rep:'')+'.');
-}
-const sangEst=val('sangramentoEst');
-const sangNM=checked('sangramentoNM');
-if(sangEst||sangNM){
-lines.push('Sangramento estimado: '+(sangNM?'não mensurável':(sangEst?sangEst+' mL':'não registrado'))+'.');
-}
+
+/* Balanço, ATB, sangue, labs */
+const ap=val('aporteLiquidos'),di=val('diurese');
+if(ap||di)L.push('Balanço hídrico: aporte '+(ap?ap+' mL':'não registrado')+', diurese '+(di?di+' mL':'não registrada')+'.');
+if(val('antibiotico'))L.push('Antibiótico: '+val('antibiotico')+(val('horarioRepique')?', repique previsto para '+val('horarioRepique'):'')+'.');
+if(val('sangramentoEst')||checked('sangramentoNM'))L.push('Sangramento estimado: '+(checked('sangramentoNM')?'não mensurável':val('sangramentoEst')+' mL')+'.');
 if(checked('transfusaoChk')){
-const transfusoes=[];
-const ch=parseInt(val('qtyCH'),10);
-const pfc=parseInt(val('qtyPFC'),10);
-const plaq=parseInt(val('qtyPlaq'),10);
-if(ch>0)transfusoes.push(ch+' unidade'+(ch>1?'s':'')+' de concentrado de hemácias');
-if(pfc>0)transfusoes.push(pfc+' unidade'+(pfc>1?'s':'')+' de plasma fresco');
-if(plaq>0)transfusoes.push(plaq+' unidade'+(plaq>1?'s':'')+' de plaquetas');
-if(transfusoes.length)lines.push('Transfundido '+transfusoes.join(', ')+'.');
+const t=[];
+[['qtyCH','concentrado de hemácias'],['qtyPFC','plasma fresco'],['qtyPlaq','plaquetas']].forEach(([id,n])=>{const q=parseInt(val(id),10);if(q>0)t.push(q+' unidade'+(q>1?'s':'')+' de '+n);});
+if(t.length)L.push(g('Transfundido','Transfundida')+' '+t.join(', ')+'.');
 }
-const glic=val('glicemia');
-if(glic)lines.push('Glicemia: '+glic+' mg/dL.');
-const labs=val('labs');
-if(labs)lines.push('Exames: '+labs+'.');
-return lines.join('\n');
+if(val('glicemia'))L.push('Glicemia: '+val('glicemia')+' mg/dL.');
+if(val('labs'))L.push('Exames: '+ponto(val('labs')));
+return L.join('\n');
 }
 
 function gerarRecomendacao(){
-const lines=[];
+const L=[];
 const transp=[];
 if(checked('monitContinua'))transp.push('monitorização contínua');
-if(checked('usoVasoTransp')){
-const vasos=[];
-document.querySelectorAll('.vasoChk:checked').forEach(cb=>{
-const vaso=cb.value;
-let dose='';
-if(vaso==='Noradrenalina'&&val('doseNorad'))dose=' '+val('doseNorad')+' mcg/kg/min';
-if(vaso==='Vasopressina'&&val('doseVasop'))dose=' '+val('doseVasop')+' mcg/kg/min';
-if(vaso==='Dobutamina'&&val('doseDobu'))dose=' '+val('doseDobu')+' mcg/kg/min';
-if(vaso==='Nitroglicerina'&&val('doseNitro'))dose=' '+val('doseNitro')+' mcg/kg/min';
-if(vaso==='Nitroprussiato'&&val('doseNitrop'))dose=' '+val('doseNitrop')+' mcg/kg/min';
-vasos.push(vaso.toLowerCase()+dose);
-});
-if(checked('vasoOutrosChk')&&val('vasoOutrosTxt'))vasos.push(val('vasoOutrosTxt').toLowerCase());
-if(vasos.length)transp.push('drogas vasoativas em bomba de infusão: '+vasos.join(', '));
-}
-if(transp.length)lines.push('Transporte: '+transp.join(', ')+'.');
+if(checked('usoVasoTransp')){const v=listaVasos();transp.push('drogas vasoativas em bomba de infusão'+(v.length?': '+v.join(', '):''));}
+if(transp.length)L.push('Transporte: '+transp.join(', ')+'.');
 
-/* Dispositivos para transporte (CVC, PAI, acessos, sondas, drenos) */
 const disp=[];
-if(checked('dispAVP')){const d=val('dispAVPdesc');disp.push(d?d.toLowerCase():'acesso venoso periférico');}
-if(checked('dispCVC')){const s=val('dispCVCsitio');disp.push('cateter venoso central'+(s?' em '+s:''));}
-if(checked('dispPAI')){const s=val('dispPAIsitio');disp.push('pressão arterial invasiva'+(s?' em '+s:''));}
+if(checked('dispAVP'))disp.push(val('dispAVPdesc')?lc(val('dispAVPdesc')):'acesso venoso periférico');
+if(checked('dispCVC'))disp.push('cateter venoso central'+(val('dispCVCsitio')?' em '+val('dispCVCsitio'):''));
+if(checked('dispPAI'))disp.push('pressão arterial invasiva'+(val('dispPAIsitio')?' em '+val('dispPAIsitio'):''));
+if(checked('dispTOT'))disp.push('tubo orotraqueal'+(val('tuboNum')?' nº '+val('tuboNum'):'')+(val('rima')&&val('tuboNum')?' rima '+val('rima')+' cm':''));
+if(checked('dispTraq'))disp.push('traqueostomia');
 if(checked('dispSVD'))disp.push('sonda vesical de demora');
 if(checked('dispSNG'))disp.push('sonda nasogástrica/orogástrica');
-if(checked('dispDreno')){const d=val('dispDrenoTxt');disp.push(d?d.toLowerCase():'dreno(s)');}
+if(checked('dispDreno'))disp.push(val('dispDrenoTxt')?lc(val('dispDrenoTxt')):'dreno(s)');
 if(checked('dispCatPerid'))disp.push('cateter peridural');
-if(checked('dispOutrosChk')&&val('dispOutrosTxt'))disp.push(val('dispOutrosTxt').toLowerCase());
-if(disp.length)lines.push(g('Paciente transferido','Paciente transferida')+' com os seguintes dispositivos: '+disp.join(', ')+'.');
+if(checked('dispOutrosChk')&&val('dispOutrosTxt'))disp.push(lc(val('dispOutrosTxt')));
+if(disp.length)L.push(g('Paciente transferido','Paciente transferida')+' com os seguintes dispositivos: '+disp.join(', ')+'.');
 
-const seds=[];
-document.querySelectorAll('.sedacao:checked').forEach(cb=>{
-const v=cb.value;
-if(v==='sedado')seds.push(g('sedado','sedada'));
-else if(v==='acordado')seds.push(g('acordado','acordada'));
-else seds.push(v);
-});
-if(seds.length)lines.push('Nível de consciência: '+seds.join(', ')+'.');
-const vents=[];
-document.querySelectorAll('.ventilacao:checked').forEach(cb=>vents.push(cb.value.toLowerCase()));
-if(vents.length)lines.push('Suporte ventilatório: '+vents.join(', ')+'.');
-const obs=val('observacoes');
-if(obs)lines.push('Observações: '+obs);
-return lines.join('\n');
+const c=document.querySelector('.sedacao:checked');
+if(c)L.push('Nível de consciência: '+({sedado:g('sedado','sedada'),acordado:g('acordado','acordada'),despertando:'despertando'}[c.value])+'.');
+const v=[];
+if(checked('ventVM'))v.push('ventilação mecânica');
+if(checked('ventEsp'))v.push('ventilação espontânea');
+if(checked('ventO2'))v.push('O₂ suplementar');
+if(v.length)L.push('Suporte ventilatório: '+v.join(', ')+'.');
+if(val('observacoes'))L.push('Observações: '+val('observacoes'));
+return L.join('\n');
 }
 
-function gerarRelatorio(){
+function textoSBAR(){
 const linha='='.repeat(46);
-const s=gerarSituacao();
-const b=gerarBackground();
-const a=gerarAvaliacao();
-const r=gerarRecomendacao();
-textoGerado=linha+'\nPASSAGEM DE PLANTÃO - SBAR ANESTESIA\n'+linha+'\n\n[S] SITUAÇÃO\n'+s+'\n\n[B] BACKGROUND\n'+b+'\n\n[A] AVALIAÇÃO\n'+a+'\n\n[R] RECOMENDAÇÃO\n'+r+'\n\n'+linha;
-$('resultado').textContent=textoGerado;
+return linha+'\nPASSAGEM DE PLANTÃO - SBAR ANESTESIA\n'+linha+
+'\n\n[S] SITUAÇÃO\n'+gerarSituacao()+
+'\n\n[B] BACKGROUND\n'+gerarBackground()+
+'\n\n[A] AVALIAÇÃO\n'+gerarAvaliacao()+
+'\n\n[R] RECOMENDAÇÃO\n'+gerarRecomendacao()+
+'\n\n'+linha;
 }
 
-function copiar(){
-if(!textoGerado){alert('Gere o relatório primeiro.');return}
-navigator.clipboard.writeText(textoGerado).then(()=>alert('Relatório copiado.')).catch(()=>alert('Erro ao copiar.'));
-}
+/* =====================================================================
+   EVOLUÇÃO UTI / PÓS-OP
+   ===================================================================== */
+const SIS=[
+{k:'neuro',n:'Neurológico',det:'evNeuroDet'},
+{k:'hemo',n:'Hemodinâmico',det:'evHemoDet'},
+{k:'resp',n:'Respiratório',det:'evRespDet'},
+{k:'renal',n:'Renal/metabólico',det:'evRenalDet'},
+{k:'abd',n:'Abdome',det:'evAbdDet'},
+{k:'inf',n:'Infeccioso',det:'evInfDet'}
+];
+const ST_LBL={normal:'Normal',alterado:'Alterado',na:'Não avaliado'};
+const estado=k=>document.querySelector('input[name="st_'+k+'"]:checked')?.value||'';
+const setEstado=(k,v)=>{const r=document.querySelector('input[name="st_'+k+'"][value="'+v+'"]');if(r)r.checked=true;};
 
-/* Converte símbolos Unicode que as fontes padrão do jsPDF não suportam */
-function paraPDF(t){
-return t
-.replace(/₀/g,'0').replace(/₂/g,'2').replace(/²/g,'2')
-.replace(/Δ/g,'Delta ')
-.replace(/⚠/g,'[!]').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/°/g,' graus')
-.replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
-}
+const BUNDLE=[['evBTev','Profilaxia de TEV','profilaxia de TEV'],['evBUlcera','Profilaxia de úlcera de estresse','profilaxia de úlcera de estresse'],['evBGlic','Controle glicêmico','controle glicêmico'],['evBCabeceira','Cabeceira elevada (≥30°)','cabeceira elevada (≥30°)'],['evBAnalg','Analgesia prescrita + resgate','analgesia prescrita com resgate'],['evBAntiem','Antiemético prescrito','antiemético prescrito'],['evBTemp','Controle de temperatura / normotermia','controle de temperatura/normotermia'],['evBAtb','Antibiótico em dia / repique','antibiótico em dia / repique'],['evBBalanco','Balanço / reposição volêmica','balanço / reposição volêmica'],['evBDieta','Dieta definida (zero / progressão)','dieta definida'],['evBOcular','Cuidados oculares / sedação se IOT','cuidados oculares / sedação se IOT']];
 
-function gerarPDF(){
-if(!textoGerado){alert('Gere o relatório primeiro.');return}
-if(!window.jspdf){alert('Biblioteca de PDF indisponível (sem conexão?).');return}
-const{jsPDF}=window.jspdf;
-const doc=new jsPDF();
-doc.setFont('courier');
-doc.setFontSize(10);
-const lines=doc.splitTextToSize(paraPDF(textoGerado),180);
-doc.text(lines,15,15);
-doc.save('sbar-anestesia.pdf');
-}
-
-function novoCaso(){
-if(!confirm('Limpar todos os campos do SBAR?'))return;
-$('tab-sbar').querySelectorAll('input,select,textarea').forEach(el=>{
-if(el.type==='checkbox')el.checked=false;else el.value='';
-});
-setDefaults();
-textoGerado='';
-$('resultado').innerHTML='<div class="resultado-vazio">Clique em "Gerar relatório"</div>';
-['origemDetalhes','comorbOutrosTxt','neuroeixoOpcoes','raquiDetalhes','periduralDetalhes','analgVenOutrosTxt','analgBloqPerifTxt','monOutrosTxt','hemoInstDet','vasoDet','vasoOutrosTxt','vmParams','transfusaoDet','dispDetalhes','dispAVPwrap','dispCVCwrap','dispPAIwrap','dispDrenoWrap','dispOutrosWrap','drogasOrigemOutros','inducaoCampos'].forEach(id=>hide($(id)));
-show($('inducaoDetalhes'));
-show($('vmParamsDetalhe'));
-}
-
-/* ====================== EVOLUÇÃO UTI / PÓS-OP ====================== */
-let textoEvolucao='';
-function gEv(m,f){return val('evSexo')==='feminino'?f:m;}
-
-function fmtDataHora(v){
-if(!v)return '';
-const d=new Date(v);
-if(isNaN(d))return v;
-const p=n=>String(n).padStart(2,'0');
-return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
-}
-
-const evSistemas=[['evNeuroSA','evNeuroDet'],['evHemoSA','evHemoDet'],['evRespSA','evRespDet'],['evRenalSA','evRenalDet'],['evAbdSA','evAbdDet'],['evInfSA','evInfDet']];
-const evBundle=[['evBTev','profilaxia de TEV'],['evBUlcera','profilaxia de úlcera de estresse'],['evBGlic','controle glicêmico'],['evBCabeceira','cabeceira elevada (≥30°)'],['evBAnalg','analgesia prescrita com resgate'],['evBAntiem','antiemético prescrito'],['evBTemp','controle de temperatura/normotermia'],['evBAtb','antibiótico em dia / repique'],['evBBalanco','balanço / reposição volêmica'],['evBDieta','dieta definida'],['evBOcular','cuidados oculares / sedação se IOT']];
-
-const DISP_FIELDS=[
-{f:'tipo',type:'select',options:[{v:'',l:'Tipo'},'AVP','CVC','PICC','PAI','Sonda vesical (SVD)','SNG/SOG','Tubo orotraqueal','Traqueostomia','Dreno','DVE','Cateter de PIC','Cateter peridural','Outro']},
+const DISP_TIPOS=['AVP','CVC','PICC','PAI','Sonda vesical (SVD)','SNG/SOG','Tubo orotraqueal','Traqueostomia','Dreno','DVE','Cateter de PIC','Cateter peridural','Outro'];
+const LISTAS={
+disp:{id:'evDispList',fields:[
+{f:'tipo',type:'select',options:[{v:'',l:'Tipo'},...DISP_TIPOS]},
 {f:'sitio',type:'text',placeholder:'sítio / observação'},
 {f:'data',type:'date',lbl:'Inserção'},
 {f:'fim',type:'date',lbl:'Retirada'},
-{f:'emuso',type:'checkbox',label:'em uso'}
-];
-const ATB_FIELDS=[
+{f:'emuso',type:'checkbox',label:'em uso'}]},
+atb:{id:'evAtbList',fields:[
 {f:'nome',type:'text',placeholder:'Antibiótico'},
 {f:'inicio',type:'date',lbl:'Início'},
 {f:'fim',type:'date',lbl:'Fim'},
 {f:'previsao',type:'text',lbl:'Previsão (dias)'},
-{f:'emuso',type:'checkbox',label:'em uso'}
-];
-const CULT_FIELDS=[
+{f:'emuso',type:'checkbox',label:'em uso'}]},
+cult:{id:'evCultList',fields:[
 {f:'material',type:'select',options:[{v:'',l:'Material'},'Hemocultura','Urocultura','Secreção traqueal','Lavado broncoalveolar','Ponta de cateter','Líquido peritoneal','Outro']},
 {f:'data',type:'date',lbl:'Coleta'},
 {f:'status',type:'select',options:[{v:'aguardando',l:'Aguardando resultado'},{v:'concluida',l:'Resultado disponível'}]},
-{f:'germe',type:'text',placeholder:'germe / resultado (se disponível)'}
-];
+{f:'germe',type:'text',placeholder:'germe / resultado (se disponível)'}]}
+};
 const SEDA_DRUGS=['Propofol','Fentanil','Midazolam','Dexmedetomidina','Remifentanil','Cetamina','Morfina'];
 const VASO_DRUGS=['Noradrenalina','Vasopressina','Adrenalina','Dobutamina','Dopamina','Nitroglicerina','Nitroprussiato'];
 const RATE_UNITS=['mL/h','mcg/kg/min','mcg/kg/h','mg/kg/h','mcg/min','mg/h','UI/h','U/min'];
 
-function buildDrugGroup(containerId,drugs,defUnit){
-const c=$(containerId);
-drugs.forEach(d=>{
-const row=document.createElement('div');row.className='drug-row';
-const lab=document.createElement('label');lab.className='checkbox-label';
-const cb=document.createElement('input');cb.type='checkbox';cb.dataset.nome=d;
-lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+d));
-const rate=document.createElement('input');rate.type='text';rate.inputMode='decimal';rate.placeholder='vazão';rate.className='drug-rate';
-const unit=document.createElement('select');unit.className='drug-unit';
-RATE_UNITS.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u;if(u===defUnit)o.selected=true;unit.appendChild(o);});
-row.appendChild(lab);row.appendChild(rate);row.appendChild(unit);
-c.appendChild(row);
-});
-}
-function readDrugs(containerId){
-return Array.from($(containerId).querySelectorAll('.drug-row')).filter(r=>r.querySelector('input[type=checkbox]').checked).map(r=>({nome:r.querySelector('input[type=checkbox]').dataset.nome,rate:r.querySelector('.drug-rate').value.trim(),unit:r.querySelector('.drug-unit').value}));
-}
-function fmtDrugs(list){return list.map(d=>d.nome.toLowerCase()+(d.rate?' '+d.rate+(d.unit?' '+d.unit:''):'')).join(', ');}
-
+/* ---------- Listas repetíveis ---------- */
 function makeField(f){
 let el;
-if(f.type==='select'){el=document.createElement('select');(f.options||[]).forEach(o=>{const opt=document.createElement('option');const v=(o&&o.v!==undefined)?o.v:o;const l=(o&&o.l!==undefined)?o.l:o;opt.value=v;opt.textContent=l;el.appendChild(opt);});}
+if(f.type==='select'){el=document.createElement('select');(f.options||[]).forEach(o=>{const opt=document.createElement('option');opt.value=(o&&o.v!==undefined)?o.v:o;opt.textContent=(o&&o.l!==undefined)?o.l:o;el.appendChild(opt);});}
 else{el=document.createElement('input');el.type=f.type||'text';if(f.placeholder)el.placeholder=f.placeholder;}
 el.dataset.f=f.f;
 if(f.lbl){const w=document.createElement('div');w.className='rep-field';const lb=document.createElement('label');lb.textContent=f.lbl;w.appendChild(lb);w.appendChild(el);return w;}
 return el;
 }
-function addRow(containerId,fields){
-const row=document.createElement('div');
-row.className='rep-row';
+function addRow(tipo,vals={}){
+const {id,fields}=LISTAS[tipo];
+const row=document.createElement('div');row.className='rep-row';
 fields.forEach(f=>{
 if(f.type==='checkbox'){const lab=document.createElement('label');lab.className='checkbox-label';const cb=document.createElement('input');cb.type='checkbox';cb.dataset.f=f.f;lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+(f.label||f.f)));row.appendChild(lab);return;}
 row.appendChild(makeField(f));
 });
-const rm=document.createElement('button');rm.type='button';rm.className='rep-rm';rm.textContent='×';rm.title='Remover';rm.onclick=()=>row.remove();
+row.querySelectorAll('[data-f]').forEach(el=>{const v=vals[el.dataset.f];if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v;});
+const rm=document.createElement('button');rm.type='button';rm.className='rep-rm';rm.textContent='×';rm.title='Remover';rm.onclick=()=>{row.remove();atualizaUI();};
 row.appendChild(rm);
-$(containerId).appendChild(row);
+$(id).appendChild(row);
 }
-function readRows(containerId){
-return Array.from($(containerId).querySelectorAll('.rep-row')).map(row=>{
-const o={};
-row.querySelectorAll('[data-f]').forEach(el=>{o[el.dataset.f]=el.type==='checkbox'?el.checked:el.value.trim();});
-return o;
-});
-}
-function fmtData(v){if(!v)return '';const s=v.split('-');if(s.length!==3)return v;return s[2]+'/'+s[1]+'/'+s[0];}
+const leRow=row=>{const o={};row.querySelectorAll('[data-f]').forEach(el=>{o[el.dataset.f]=el.type==='checkbox'?el.checked:el.value.trim();});return o;};
+const readRows=tipo=>Array.from($(LISTAS[tipo].id).querySelectorAll('.rep-row')).map(leRow);
+/* Linha "vazia" = sem nada preenchido (status de cultura tem valor padrão, ignora) */
+const rowVazia=o=>Object.entries(o).every(([k,v])=>k==='status'||!v);
+function removeVazias(tipo){$(LISTAS[tipo].id).querySelectorAll('.rep-row').forEach(r=>{if(rowVazia(leRow(r)))r.remove();});}
+function garanteUmaLinha(){Object.keys(LISTAS).forEach(t=>{if(!$(LISTAS[t].id).children.length)addRow(t);});}
+
 function diasDesde(v){
 if(!v)return null;
 const ev=val('evDataHora')?new Date(val('evDataHora')):new Date();
 const ins=new Date(v+'T00:00');
 if(isNaN(ins)||isNaN(ev))return null;
-const a=new Date(ev.getFullYear(),ev.getMonth(),ev.getDate());
-const b=new Date(ins.getFullYear(),ins.getMonth(),ins.getDate());
-return Math.round((a-b)/86400000);
+return Math.round((new Date(ev.getFullYear(),ev.getMonth(),ev.getDate())-ins)/86400000);
 }
 
-function corBundle(sel){
-sel.classList.remove('st-pend','st-feito','st-nao');
-if(sel.value==='pend')sel.classList.add('st-pend');
-else if(sel.value==='feito')sel.classList.add('st-feito');
-else if(sel.value==='nao')sel.classList.add('st-nao');
+/* ---------- Drogas em infusão ---------- */
+function buildDrugGroup(containerId,drugs,defUnit,unitPorDroga={}){
+const c=$(containerId);
+drugs.forEach(d=>{
+const row=document.createElement('div');row.className='drug-row';row.dataset.nome=d;
+const lab=document.createElement('label');lab.className='checkbox-label';
+const cb=document.createElement('input');cb.type='checkbox';
+lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+d));
+const rate=document.createElement('input');rate.type='text';rate.inputMode='decimal';rate.placeholder='vazão';rate.className='drug-rate';
+const unit=document.createElement('select');unit.className='drug-unit';
+const un=unitPorDroga[d]||defUnit;
+RATE_UNITS.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u;if(u===un){o.selected=true;o.defaultSelected=true;}unit.appendChild(o);});
+row.append(lab,rate,unit);
+c.appendChild(row);
+});
 }
-
-function initEvolucao(){
-evSistemas.forEach(([sa,det])=>$(sa).addEventListener('change',e=>e.target.checked?hide($(det)):show($(det))));
-document.querySelectorAll('.bundleSel').forEach(s=>s.addEventListener('change',()=>corBundle(s)));
-$('evAddDisp').addEventListener('click',()=>addRow('evDispList',DISP_FIELDS));
-$('evAddAtb').addEventListener('click',()=>addRow('evAtbList',ATB_FIELDS));
-$('evAddCult').addEventListener('click',()=>addRow('evCultList',CULT_FIELDS));
-addRow('evDispList',DISP_FIELDS);
-addRow('evAtbList',ATB_FIELDS);
-addRow('evCultList',CULT_FIELDS);
-buildDrugGroup('evSedaList',SEDA_DRUGS,'mL/h');
-buildDrugGroup('evVasoList',VASO_DRUGS,'mcg/kg/min');
-const po=$('evPOD');
-po.innerHTML='';
-[['','—'],['poi','PO imediato']].concat(Array.from({length:20},(_,i)=>[String(i+1),(i+1)+'º PO'])).forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;po.appendChild(o);});
-$('evNeuroIntubado').addEventListener('change',e=>e.target.checked?show($('evSedaWrap')):hide($('evSedaWrap')));
-['evAltura','evVt','evPEEP','evPplato'].forEach(id=>$(id).addEventListener('input',atualizaVent));
-$('evSexo').addEventListener('change',atualizaVent);
-$('evVasoList').querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{if(readDrugs('evVasoList').length)$('evAvHemo').value='instavel';}));
-atualizaVent();
-const dh=$('evDataHora');
-if(dh&&!dh.value){const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());dh.value=n.toISOString().slice(0,16);}
+function readDrugs(containerId){
+return Array.from($(containerId).querySelectorAll('.drug-row')).filter(r=>r.querySelector('input[type=checkbox]').checked)
+.map(r=>({nome:r.dataset.nome,rate:r.querySelector('.drug-rate').value.trim(),unit:r.querySelector('.drug-unit').value}));
 }
+const fmtDrugs=list=>list.map(d=>d.nome.toLowerCase()+(d.rate?' '+d.rate+(d.unit?' '+d.unit:''):'')).join(', ');
 
-const SIS_INF=[
-{id:'evInfTemp',normal:'afebril'},
-{normal:'sem sinais clínicos de infecção em atividade'},
-{id:'evInfFoco',fmt:v=>v},
-{id:'evInfLabs',fmt:v=>v}
-];
-
-/* Monta a linha de um sistema: parte vazia -> texto normal; parte preenchida -> texto formatado */
-function renderSistema(nome,saId,partes){
-const ignore=checked(saId);
-const out=partes.map(p=>{
-const v=(!ignore&&p.id)?val(p.id):'';
-if(v)return p.fmt?p.fmt(v):v;
-return p.normal||'';
-}).filter(Boolean);
-return out.length?nome+': '+out.join('; ')+'.':'';
+/* ---------- Ventilação ---------- */
+function pesoIdeal(){
+const h=num(val('evAltura'));
+if(h==null||h<100)return null;
+const pi=(val('evSexo')==='feminino'?45.5:50)+0.91*(h-152.4);
+return pi>0?pi:null;
 }
-
-function renderNeuro(){
-const intub=checked('evNeuroIntubado');
-const ignore=checked('evNeuroSA');
-if(intub){
-let s='Neurológico: RASS -5, em sedoanalgesia contínua';
-const seda=fmtDrugs(readDrugs('evSedaList'));
-if(seda)s+=' ('+seda+')';
-const obs=ignore?'':val('evNeuroObs');
-if(obs)s+='; '+obs;
-return s+'.';
-}
-return renderSistema('Neurológico','evNeuroSA',[
-{id:'evNeuroRass',normal:gEv('vigil e orientado','vigil e orientada')},
-{id:'evNeuroGlasgow',normal:'pupilas isocóricas e fotorreagentes'},
-{id:'evNeuroDor',normal:'sem queixa álgica',fmt:v=>/^\d+(?:[.,]\d+)?$/.test(v)?'dor '+v+'/10':'dor '+v},
-{id:'evNeuroObs',fmt:v=>v}
-]);
-}
-
-function renderHemo(){
-const ignore=checked('evHemoSA');
-const g2=id=>ignore?'':val(id);
-const vaso=ignore?[]:readDrugs('evVasoList');
-const out=[];
-out.push(g2('evHemoPA')||'PA e FC estáveis, ritmo sinusal');
-out.push(vaso.length?'em uso de '+fmtDrugs(vaso):'sem drogas vasoativas');
-out.push('ausculta cardíaca com bulhas normofonéticas, ritmo regular em 2 tempos, sem sopros');
-const lac=g2('evHemoLactato');if(lac)out.push(/lact/i.test(lac)?lac:'lactato '+lac);
-const obs=g2('evHemoObs');if(obs)out.push(obs);
-return 'Hemodinâmico: '+out.filter(Boolean).join('; ')+'.';
-}
-
-function num(v){if(!v)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;}
 function fio2Frac(vm){
-const raw=val('evRespFiO2');
-if(raw){const n=num(raw);if(n!=null)return n>1?n/100:n;}
+const n=num(val('evRespFiO2'));
+if(n!=null)return n>1?n/100:n;
 const sup=val('evRespSuporte');
 if(!vm&&(sup===''||sup==='ar ambiente'))return 0.21;
 return null;
 }
+const dpCalc=()=>{const pl=num(val('evPplato')),pe=num(val('evPEEP'));return pl!=null&&pe!=null?pl-pe:null;};
 function atualizaVent(){
-const info=$('evVentInfo');if(!info)return;
+const info=$('evVentInfo');
 const parts=[];let warn=false;
 const pi=pesoIdeal();
 if(pi!=null){
 parts.push('Peso predito '+pi.toFixed(0)+' kg · Vc protetor 6 mL/kg ≈ '+Math.round(6*pi)+' mL (limite 8 mL/kg ≈ '+Math.round(8*pi)+' mL)');
 const vt=num(val('evVt'));
-if(vt!=null&&pi>0){const mlkg=vt/pi;parts.push('Vc atual '+vt+' mL = '+mlkg.toFixed(1).replace('.',',')+' mL/kg'+(mlkg>8?' ⚠ acima do protetor':' (protetor)'));if(mlkg>8)warn=true;}
+if(vt!=null){const mk=vt/pi;parts.push('Vc atual '+vt+' mL = '+mk.toFixed(1).replace('.',',')+' mL/kg'+(mk>8?' ⚠ acima do protetor':' (protetor)'));if(mk>8)warn=true;}
 }
-const peep=num(val('evPEEP')),pplato=num(val('evPplato'));
-if(peep!=null&&pplato!=null){const dp=pplato-peep;parts.push('driving pressure '+Math.round(dp)+' cmH₂O'+(dp>15?' ⚠ acima de 15':''));if(dp>15)warn=true;}
+const dp=dpCalc();
+if(dp!=null){parts.push('driving pressure '+Math.round(dp)+' cmH₂O'+(dp>15?' ⚠ acima de 15':''));if(dp>15)warn=true;}
 info.textContent=parts.join(' · ');
 info.className='vent-info'+(warn?' warn':'');
 }
 
+/* ---------- Renderização por sistema ----------
+   Normal      → texto padrão
+   Alterado    → só o que foi preenchido
+   Não avaliado→ "não avaliado"
+   Sem status  → sistema omitido (avisado ao copiar)                    */
+const NA=n=>n+': não avaliado.';
+
+function renderNeuro(){
+const st=estado('neuro');
+if(st==='na')return NA('Neurológico');
+if(checked('evNeuroIntubado')){
+const r=val('evNeuroRass');
+let s='Neurológico: '+(r?(/rass/i.test(r)?r:'RASS '+r):'RASS -5')+', em sedoanalgesia contínua';
+const seda=fmtDrugs(readDrugs('evSedaList'));
+if(seda)s+=' ('+seda+')';
+const extra=[val('evNeuroGlasgow'),val('evNeuroObs')].filter(Boolean);
+return s+(extra.length?'; '+extra.join('; '):'')+'.';
+}
+if(st==='normal')return 'Neurológico: '+gEv('vigil e orientado','vigil e orientada')+'; pupilas isocóricas e fotorreagentes; sem queixa álgica.';
+if(st==='alterado'){
+const dor=val('evNeuroDor');
+return linhaSis('Neurológico',[val('evNeuroRass'),val('evNeuroGlasgow'),dor?(/^\d+(?:[.,]\d+)?$/.test(dor)?'dor '+dor+'/10':(/dor/i.test(dor)?dor:'dor '+dor)):'',val('evNeuroObs')]);
+}
+return '';
+}
+
+function renderHemo(){
+const st=estado('hemo');
+if(st==='na')return NA('Hemodinâmico');
+if(st==='normal')return 'Hemodinâmico: PA e FC estáveis, ritmo sinusal; sem drogas vasoativas; ausculta cardíaca com bulhas normofonéticas, ritmo regular em 2 tempos, sem sopros.';
+if(st==='alterado'){
+const vaso=readDrugs('evVasoList');
+const lac=val('evHemoLactato');
+return linhaSis('Hemodinâmico',[val('evHemoPA'),vaso.length?'em uso de '+fmtDrugs(vaso):'',lac?(/lact/i.test(lac)?lac:'lactato '+lac):'',val('evHemoObs')]);
+}
+return '';
+}
+
+function relPF(vm){const po2=num(val('evGasoPO2')),ff=fio2Frac(vm);return po2!=null&&ff?'relação P/F '+Math.round(po2/ff):'';}
+
 function renderResp(){
+const st=estado('resp');
+if(st==='na')return NA('Respiratório');
 const vm=checked('evRespVM');
-const ignore=checked('evRespSA');
-const g2=id=>ignore?'':val(id);
+if(st==='normal'){
+return linhaSis('Respiratório',[
+vm?'em ventilação mecânica com bons parâmetros ventilatórios':gEv('eupneico','eupneica')+' em ar ambiente',
+'saturação adequada',
+'ausculta pulmonar com murmúrio vesicular '+(vm?'presente bilateralmente':'fisiológico')+', sem ruídos adventícios',
+relPF(vm)||'boa troca gasosa']);
+}
+if(st==='alterado'){
 const out=[];
-if(vm)out.push('em ventilação mecânica'+(ignore?' com bons parâmetros ventilatórios':''));
-else out.push(g2('evRespSuporte')?'em '+g2('evRespSuporte'):gEv('eupneico','eupneica')+' em ar ambiente');
-if(vm&&!ignore){
+if(vm){
 const vp=[];
 if(val('evVMmodo'))vp.push('modo '+val('evVMmodo'));
 if(val('evFR'))vp.push('FR '+val('evFR'));
 if(val('evPEEP'))vp.push('PEEP '+val('evPEEP')+' cmH₂O');
 if(val('evPplato'))vp.push('P. platô '+val('evPplato')+' cmH₂O');
 if(val('evPpico'))vp.push('P. pico '+val('evPpico')+' cmH₂O');
-const dp=(num(val('evPplato'))!=null&&num(val('evPEEP'))!=null)?num(val('evPplato'))-num(val('evPEEP')):null;
-if(dp!=null)vp.push('driving pressure '+Math.round(dp)+' cmH₂O');
-const vtv=num(val('evVt')),pio=pesoIdeal();
-if(vtv!=null)vp.push('Vc '+vtv+' mL'+(pio?' ('+(vtv/pio).toFixed(1).replace('.',',')+' mL/kg)':''));
-if(vp.length)out.push(vp.join(', '));
+const dp=dpCalc();if(dp!=null)vp.push('driving pressure '+Math.round(dp)+' cmH₂O');
+const vt=num(val('evVt')),pi=pesoIdeal();
+if(vt!=null)vp.push('Vc '+vt+' mL'+(pi?' ('+(vt/pi).toFixed(1).replace('.',',')+' mL/kg)':''));
+out.push('em ventilação mecânica'+(vp.length?' ('+vp.join(', ')+')':''));
+}else if(val('evRespSuporte'))out.push('em '+val('evRespSuporte'));
+const fio2=val('evRespFiO2');if(fio2)out.push('FiO₂ '+fio2+(/%/.test(fio2)||num(fio2)<=1?'':'%'));
+const spo2=val('evRespSpo2');if(spo2)out.push('SpO₂ '+spo2+(/%/.test(spo2)?'':'%'));
+out.push(relPF(vm));
+out.push(val('evRespObs'));
+return linhaSis('Respiratório',out);
 }
-const spo2=g2('evRespSpo2');
-out.push(spo2?'SpO₂ '+spo2+(/%/.test(spo2)?'':'%'):'saturação adequada');
-out.push('ausculta pulmonar com murmúrio vesicular '+(vm?'presente bilateralmente':'fisiológico')+', sem ruídos adventícios');
-const po2=num(val('evGasoPO2'));
-const ff=fio2Frac(vm);
-if(po2!=null&&ff)out.push('relação P/F '+Math.round(po2/ff));
-else out.push('boa troca gasosa');
-if(g2('evRespObs'))out.push(g2('evRespObs'));
-return 'Respiratório: '+out.filter(Boolean).join('; ')+'.';
+return '';
 }
 
 function renderRenal(){
-const ignore=checked('evRenalSA');
-const g2=id=>ignore?'':val(id);
-const out=[];
-const diur=g2('evRenalDiurese');
-out.push(diur?(/diur|olig|an[úu]r/i.test(diur)?diur:'diurese '+diur):'diurese presente e adequada');
-const pos=num(g2('evRenalBalPos')),neg=num(g2('evRenalBalNeg'));
-if(pos!=null||neg!=null){const net=(pos||0)-(neg||0);out.push('balanço hídrico '+(net>=0?'+':'−')+Math.abs(Math.round(net))+' mL');}
-const labs=g2('evRenalLabs');out.push(labs||'função renal e eletrólitos sem alterações relevantes');
-const glic=g2('evRenalGlic');out.push(glic?(/glic/i.test(glic)?glic:'glicemia '+glic):'glicemia controlada');
-return 'Renal/metabólico: '+out.filter(Boolean).join('; ')+'.';
+const st=estado('renal');
+const pos=num(val('evRenalBalPos')),neg=num(val('evRenalBalNeg'));
+const bal=(pos!=null||neg!=null)?(()=>{const n=(pos||0)-(neg||0);return 'balanço hídrico '+(n>=0?'+':'−')+Math.abs(Math.round(n))+' mL';})():'';
+if(st==='na')return 'Renal/metabólico: não avaliado'+(bal?'; '+bal:'')+'.';
+if(st==='normal')return linhaSis('Renal/metabólico',['diurese presente e adequada',bal,'função renal e eletrólitos sem alterações relevantes','glicemia controlada']);
+if(st==='alterado'){
+const d=val('evRenalDiurese'),gl=val('evRenalGlic');
+return linhaSis('Renal/metabólico',[d?(/diur|olig|an[úu]r/i.test(d)?d:'diurese '+d):'',bal,val('evRenalLabs'),gl?(/glic/i.test(gl)?gl:'glicemia '+gl):'']);
+}
+return linhaSis('Renal/metabólico',[bal]);
 }
 
 function renderAbd(){
-return renderSistema('Abdome','evAbdSA',[
-{id:'evAbdExame',normal:'abdome flácido, indolor à palpação, ruídos hidroaéreos presentes'},
-{id:'evAbdObs',fmt:v=>v}
-]);
+const st=estado('abd');
+if(st==='na')return NA('Abdome');
+if(st==='normal')return 'Abdome: flácido, indolor à palpação, ruídos hidroaéreos presentes.';
+if(st==='alterado')return linhaSis('Abdome',[val('evAbdExame'),val('evAbdObs')]);
+return '';
+}
+
+function renderInf(){
+const st=estado('inf');
+if(st==='na')return NA('Infeccioso');
+if(st==='normal')return 'Infeccioso: afebril; sem sinais clínicos de infecção em atividade.';
+if(st==='alterado')return linhaSis('Infeccioso',[val('evInfTemp'),val('evInfFoco'),val('evInfLabs')]);
+return '';
 }
 
 function buildFO(){
 const loc=val('evFoLoc');
 if(!loc)return {loc:'',desc:''};
 const locTxt={abdominal:'abdominal',craniana:'craniana',toracica:'torácica',cervical:'cervical',dorsal:'dorsal',membro:'em membro',perineal:'perineal',outra:''}[loc]||'';
-const asp=val('evFoAspecto')||'limpa e seca, em bom aspecto';
-let desc=(locTxt?locTxt+' ':'')+asp;
-const dren=val('evFoDreno');
-const deb=val('evFoDebito'),dcar=val('evFoDebitoCar');
-if(dren){let dt='com '+dren;const dsit=val('evFoDrenoSitio');if(dsit)dt+=' em '+dsit;if(deb||dcar)dt+=', débito '+[deb?deb+' mL':'',dcar].filter(Boolean).join(' ');desc+='; '+dt;}
-else if(deb||dcar)desc+='; débito de dreno '+[deb?deb+' mL':'',dcar].filter(Boolean).join(' ');
+let desc=(locTxt?locTxt+' ':'')+(val('evFoAspecto')||'limpa e seca, em bom aspecto');
+const dren=val('evFoDreno'),deb=val('evFoDebito'),dcar=val('evFoDebitoCar');
+const debTxt=[deb?deb+' mL':'',dcar].filter(Boolean).join(' ');
+if(dren){let dt='com '+dren;if(val('evFoDrenoSitio'))dt+=' em '+val('evFoDrenoSitio');if(debTxt)dt+=', débito '+debTxt;desc+='; '+dt;}
+else if(debTxt)desc+='; débito de dreno '+debTxt;
 return {loc,desc};
 }
 
-/* Peso predito (fórmula de Devine) a partir de altura e sexo */
-function pesoIdeal(){
-const h=num(val('evAltura'));
-if(h==null||h<100)return null;
-const base=val('evSexo')==='feminino'?45.5:50;
-const pi=base+0.91*(h-152.4);
-return pi>0?pi:null;
-}
-
-function gerarEvolucao(){
+function textoEvolucao(){
 const linha='='.repeat(46);
-const lines=[];
+const L=[];
+const bloco=(titulo,itens)=>{if(itens.length){L.push('');if(titulo)L.push(titulo);itens.forEach(i=>L.push(i));}};
 
 /* Cabeçalho */
 const ident=[val('evNome')||'Paciente'];
@@ -1328,40 +1337,27 @@ if(val('evIdade'))ident.push(val('evIdade')+' anos');
 if(val('evSexo'))ident.push('sexo '+val('evSexo'));
 let cab=ident.join(', ')+'.';
 if(val('evProc'))cab+=' '+gEv('Submetido','Submetida')+' a '+val('evProc')+'.';
-const podv=val('evPOD');
-if(podv){const t=podv==='poi'?'pós-operatório imediato':podv+'º dia de pós-operatório';cab+=' '+t.charAt(0).toUpperCase()+t.slice(1)+'.';}
-lines.push(cab);
+const pod=val('evPOD');
+if(pod)cab+=' '+cap(pod==='poi'?'pós-operatório imediato':pod+'º dia de pós-operatório')+'.';
+L.push(cab);
 
-/* Antropometria e ventilação ideal */
-const piTop=pesoIdeal();
-if(piTop!=null){lines.push('');lines.push('Altura '+val('evAltura')+' cm; peso predito '+piTop.toFixed(0)+' kg; Vc protetor (6–8 mL/kg) '+Math.round(6*piTop)+'–'+Math.round(8*piTop)+' mL.');}
+const pi=pesoIdeal();
+if(pi!=null)bloco('',['Altura '+val('evAltura')+' cm; peso predito '+pi.toFixed(0)+' kg; Vc protetor (6–8 mL/kg) '+Math.round(6*pi)+'–'+Math.round(8*pi)+' mL.']);
+if(checked('evPermaneceCC'))bloco('',['SITUAÇÃO DE LEITO: permanece em centro cirúrgico aguardando leito de UTI, sob assistência da anestesiologia.']);
 
-/* Situação de leito */
-const sl=[];
-if(checked('evPermaneceCC'))sl.push(gEv('permanece','permanece')+' em centro cirúrgico aguardando leito de UTI, sob assistência da anestesiologia');
-if(sl.length){lines.push('');lines.push('SITUAÇÃO DE LEITO: '+sl.join('; ')+'.');}
-
-/* Dispositivos e cateteres */
-const disp=readRows('evDispList').filter(r=>r.tipo||r.sitio||r.data||r.emuso);
-if(disp.length){
-lines.push('');lines.push('DISPOSITIVOS:');
-disp.forEach(r=>{
+/* Dispositivos */
+bloco('DISPOSITIVOS:',readRows('disp').filter(r=>r.tipo||r.sitio||r.data||r.emuso).map(r=>{
 let s='  - '+(r.tipo||'dispositivo');
 if(r.sitio)s+=' ('+r.sitio+')';
-const ini=r.data?fmtData(r.data):'';
 const dd=r.data?diasDesde(r.data):null;
 const dn=(r.emuso&&dd!=null&&dd>=0)?' (D'+(dd+1)+')':'';
-if(ini){const fim=r.fim?fmtData(r.fim):(r.emuso?'atual':'');s+=': '+ini+(fim?'–'+fim:'')+dn;}
+if(r.data){const fim=r.fim?fmtData(r.fim):(r.emuso?'atual':'');s+=': '+fmtData(r.data)+(fim?'–'+fim:'')+dn;}
 else if(r.emuso)s+=': em uso';
-lines.push(s);
-});
-}
+return s;
+}));
 
 /* Antibióticos */
-const atb=readRows('evAtbList').filter(r=>r.nome);
-if(atb.length){
-lines.push('');lines.push('ANTIBIÓTICOS:');
-atb.forEach(r=>{
+bloco('ANTIBIÓTICOS:',readRows('atb').filter(r=>r.nome).map(r=>{
 let s='  - '+r.nome;
 const ini=r.inicio?fmtData(r.inicio):'';
 const dd=r.inicio?diasDesde(r.inicio):null;
@@ -1369,142 +1365,264 @@ const dstr=(dd!=null&&dd>=0)?' (D'+(dd+1)+(r.previsao?'/'+r.previsao:'')+')':'';
 if(r.emuso)s+=': '+(ini||'?')+'–atual'+dstr;
 else if(r.fim)s+=': '+(ini||'?')+'–'+fmtData(r.fim);
 else if(ini)s+=': '+ini+dstr;
-lines.push(s);
-});
-}
+return s;
+}));
 
 /* Culturas */
-const cult=readRows('evCultList').filter(r=>r.material);
-if(cult.length){
-lines.push('');lines.push('CULTURAS:');
-cult.forEach(r=>{
-let s='  - '+r.material;
-if(r.data)s+=' (coletada em '+fmtData(r.data)+')';
-if(r.status==='concluida')s+=r.germe?' — '+r.germe:' — resultado disponível';
-else s+=' — aguardando resultado';
-lines.push(s);
-});
-}
+bloco('CULTURAS:',readRows('cult').filter(r=>r.material).map(r=>
+'  - '+r.material+(r.data?' (coletada em '+fmtData(r.data)+')':'')+(r.status==='concluida'?(r.germe?' — '+r.germe:' — resultado disponível'):' — aguardando resultado')));
 
-/* Profilaxias e cuidados */
-const pend=[],feito=[],naoind=[];
-evBundle.forEach(([id,nome])=>{const v=val(id);if(v==='pend')pend.push(nome);else if(v==='feito')feito.push(nome);else if(v==='nao')naoind.push(nome);});
-if(pend.length||feito.length||naoind.length){
-lines.push('');
-lines.push('PROFILAXIAS E CUIDADOS:');
-if(pend.length)lines.push('  ⚠ PENDENTE: '+pend.join(', ')+'.');
-if(feito.length)lines.push('  Realizado: '+feito.join(', ')+'.');
-if(naoind.length)lines.push('  Não indicado: '+naoind.join(', ')+'.');
-}
+/* Profilaxias */
+const pend=[],feito=[],nao=[];
+BUNDLE.forEach(([id,,nome])=>{const v=val(id);if(v==='pend')pend.push(nome);else if(v==='feito')feito.push(nome);else if(v==='nao')nao.push(nome);});
+const bl=[];
+if(pend.length)bl.push('  ⚠ PENDENTE: '+pend.join(', ')+'.');
+if(feito.length)bl.push('  Realizado: '+feito.join(', ')+'.');
+if(nao.length)bl.push('  Não indicado: '+nao.join(', ')+'.');
+bloco('PROFILAXIAS E CUIDADOS:',bl);
 
-/* Revisão por sistemas (campo vazio = normal) */
+/* Sistemas; ferida operatória entra no sistema correspondente quando ele foi avaliado */
 const fo=buildFO();
-let neuroLine=renderNeuro(),abdLine=renderAbd(),foLine='';
+let neuro=renderNeuro(),abd=renderAbd(),foLine='';
 if(fo.desc){
 const inj='ferida operatória '+fo.desc;
-if(fo.loc==='craniana')neuroLine=neuroLine.replace(/\.\s*$/,'; '+inj+'.');
-else if(fo.loc==='abdominal')abdLine=abdLine.replace(/\.\s*$/,'; '+inj+'.');
+const injeta=l=>l.replace(/\.\s*$/,'; '+inj+'.');
+const ok=k=>estado(k)&&estado(k)!=='na';
+if(fo.loc==='craniana'&&neuro&&ok('neuro'))neuro=injeta(neuro);
+else if(fo.loc==='abdominal'&&abd&&ok('abd'))abd=injeta(abd);
 else foLine='Ferida operatória '+fo.desc+'.';
 }
-const sis=[neuroLine,renderHemo(),renderResp(),renderRenal(),abdLine,foLine,renderSistema('Infeccioso','evInfSA',SIS_INF)];
-const sisFiltrado=sis.filter(Boolean);
-if(sisFiltrado.length){lines.push('');lines.push('EXAME POR SISTEMAS:');sisFiltrado.forEach(s=>lines.push(s));}
+bloco('EXAME POR SISTEMAS:',[neuro,renderHemo(),renderResp(),renderRenal(),abd,foLine,renderInf()].filter(Boolean));
 
-/* Gasometria e exames (transcrição opcional) */
+/* Exames */
 if(!checked('evOmitirExames')){
 const gp=[];
-const addg=(rot,id)=>{const v=val(id);if(v)gp.push(rot+' '+v);};
-addg('pH','evGasoPH');addg('pCO₂','evGasoPCO2');addg('pO₂','evGasoPO2');addg('HCO₃','evGasoHCO3');addg('BE','evGasoBE');addg('lactato','evGasoLac');
+[['pH','evGasoPH'],['pCO₂','evGasoPCO2'],['pO₂','evGasoPO2'],['HCO₃','evGasoHCO3'],['BE','evGasoBE'],['lactato','evGasoLac']].forEach(([r,id])=>{if(val(id))gp.push(r+' '+val(id));});
 const ex=[];
 if(gp.length)ex.push('Gasometria arterial: '+gp.join(', ')+'.');
 if(val('evExamesOutros'))ex.push(val('evExamesOutros'));
-if(ex.length){lines.push('');lines.push('EXAMES:');ex.forEach(e=>lines.push(e));}
+bloco('EXAMES:',ex);
 }
 
-/* Avaliação e conduta */
-const avNeuroMap={sedo:'em sedoanalgesia contínua',vigil:gEv('vigil e orientado','vigil e orientada'),rebaixado:'com rebaixamento do nível de consciência',agitado:gEv('agitado','agitada')};
-const avHemoMap={estavel_sem:'hemodinamicamente estável, sem drogas vasoativas',instavel:'hemodinamicamente instável às custas de drogas vasoativas'};
-const avRespMap={vm:'em ventilação mecânica',espontanea:'em ventilação espontânea',ir:'com insuficiência respiratória'};
-const dx=val('evDx');
-let hemoKey=val('evAvHemo');
-if(!hemoKey&&readDrugs('evVasoList').length)hemoKey='instavel';
-const pano=[];
-if(avHemoMap[hemoKey])pano.push(avHemoMap[hemoKey]);
-if(avRespMap[val('evAvResp')])pano.push(avRespMap[val('evAvResp')]);
-if(avNeuroMap[val('evAvNeuro')])pano.push(avNeuroMap[val('evAvNeuro')]);
-const outros=val('evAvOutros');
+/* Avaliação */
+const avNeuro={sedo:'em sedoanalgesia contínua',vigil:gEv('vigil e orientado','vigil e orientada'),rebaixado:'com rebaixamento do nível de consciência',agitado:gEv('agitado','agitada')}[val('evAvNeuro')];
+const avHemo={estavel_sem:'hemodinamicamente estável, sem drogas vasoativas',instavel:'hemodinamicamente instável às custas de drogas vasoativas'}[val('evAvHemo')];
+const avResp={vm:'em ventilação mecânica',espontanea:'em ventilação espontânea',ir:'com insuficiência respiratória'}[val('evAvResp')];
+const pano=[avHemo,avResp,avNeuro].filter(Boolean);
+const dx=val('evDx'),outros=val('evAvOutros');
 if(dx||pano.length||outros){
-lines.push('');
-lines.push('AVALIAÇÃO:'+(dx?' '+dx+(/[.!?]$/.test(dx)?'':'.'):''));
-if(pano.length){
-pano[0]='Paciente '+pano[0];
-pano.forEach(p=>lines.push(p.charAt(0).toUpperCase()+p.slice(1)+'.'));
+L.push('');
+L.push('AVALIAÇÃO:'+(dx?' '+ponto(dx):''));
+if(pano.length){pano[0]='Paciente '+pano[0];pano.forEach(p=>L.push(cap(p)+'.'));}
+if(outros)L.push(ponto(cap(outros)));
 }
-if(outros)lines.push(outros.charAt(0).toUpperCase()+outros.slice(1)+(/[.!?]$/.test(outros)?'':'.'));
-}
-if(val('evConduta')){lines.push('');lines.push('CONDUTA: '+val('evConduta'));}
-if(val('evPendencias')){lines.push('');lines.push('PENDÊNCIAS: '+val('evPendencias'));}
+if(val('evConduta'))bloco('',['CONDUTA: '+val('evConduta')]);
+if(val('evPendencias'))bloco('',['PENDÊNCIAS: '+val('evPendencias')]);
 
 const dh=fmtDataHora(val('evDataHora'));
-textoEvolucao=linha+'\nEVOLUÇÃO - PÓS-OPERATÓRIO'+(dh?' - '+dh:'')+'\n'+linha+'\n\n'+lines.join('\n')+'\n\n'+linha;
-$('evResultado').textContent=textoEvolucao;
+return linha+'\nEVOLUÇÃO - PÓS-OPERATÓRIO'+(dh?' - '+dh:'')+'\n'+linha+'\n\n'+L.join('\n')+'\n\n'+linha;
 }
 
-function copiarEvolucao(){
-if(!textoEvolucao){alert('Gere a evolução primeiro.');return}
-navigator.clipboard.writeText(textoEvolucao).then(()=>alert('Evolução copiada.')).catch(()=>alert('Erro ao copiar.'));
+function avisoEv(){
+const sem=SIS.filter(s=>!estado(s.k)&&!(s.k==='neuro'&&checked('evNeuroIntubado'))).map(s=>s.n);
+return sem.length?'sem status (omitidos): '+sem.join(', '):'';
 }
 
-function gerarPDFEvolucao(){
-if(!textoEvolucao){alert('Gere a evolução primeiro.');return}
-if(!window.jspdf){alert('Biblioteca de PDF indisponível (sem conexão?).');return}
-const{jsPDF}=window.jspdf;
-const doc=new jsPDF();
-doc.setFont('courier');
-doc.setFontSize(10);
-const lines=doc.splitTextToSize(paraPDF(textoEvolucao),180);
-doc.text(lines,15,15);
-doc.save('evolucao-posop.pdf');
+/* ---------- Importar do SBAR ---------- */
+function importarSBAR(){
+let n=0;
+const setTxt=(id,v)=>{if(v&&!val(id)){$(id).value=v;n++;}};
+setTxt('evNome',val('nome'));
+setTxt('evSexo',val('sexo'));
+setTxt('evIdade',val('idade'));
+setTxt('evAltura',val('altura'));
+setTxt('evProc',val('procedimento'));
+if(!val('evPOD')){$('evPOD').value='poi';}
+if(val('procedimento'))setTxt('evDx','Pós-operatório imediato de '+lc(val('procedimento'))+(val('motivo')?' por '+lc(val('motivo')):''));
+
+/* Dispositivos (data de inserção = hoje, exceto se veio da UTI) */
+const hoje=val('origem')==='uti'?'':hojeISO();
+const D=[];
+if(checked('dispAVP'))D.push(['AVP',val('dispAVPdesc')]);
+if(checked('dispCVC')){const s=val('dispCVCsitio');D.push(s==='PICC'?['PICC','']:['CVC',s]);}
+if(checked('dispPAI'))D.push(['PAI',val('dispPAIsitio')]);
+if(checked('dispTOT'))D.push(['Tubo orotraqueal',val('tuboNum')?'nº '+val('tuboNum')+(val('rima')?', rima '+val('rima')+' cm':''):'']);
+if(checked('dispTraq'))D.push(['Traqueostomia','']);
+if(checked('dispSVD'))D.push(['Sonda vesical (SVD)','']);
+if(checked('dispSNG'))D.push(['SNG/SOG','']);
+if(checked('dispDreno'))D.push(['Dreno',val('dispDrenoTxt')]);
+if(checked('dispCatPerid'))D.push(['Cateter peridural',val('periduralNivel')]);
+if(checked('dispOutrosChk')&&val('dispOutrosTxt'))D.push(['Outro',val('dispOutrosTxt')]);
+removeVazias('disp');
+const jaTem=new Set(readRows('disp').map(r=>r.tipo+'|'+r.sitio));
+D.forEach(([tipo,sitio])=>{if(!jaTem.has(tipo+'|'+sitio)){addRow('disp',{tipo,sitio,data:hoje,emuso:true});n++;}});
+
+/* Antibiótico */
+removeVazias('atb');
+if(val('antibiotico')&&!readRows('atb').some(r=>r.nome.toLowerCase()===val('antibiotico').toLowerCase())){addRow('atb',{nome:val('antibiotico'),inicio:hojeISO(),emuso:true});n++;}
+removeVazias('cult');
+
+/* Drogas vasoativas com dose */
+if(checked('hemoInstavel')&&checked('usoVaso')){
+let algum=false;
+document.querySelectorAll('.vasoChk:checked').forEach(cb=>{
+const row=$('evVasoList').querySelector('.drug-row[data-nome="'+cb.value+'"]');
+if(!row)return;
+row.querySelector('input[type=checkbox]').checked=true;algum=true;
+const [id,un]=VASO_DOSE[cb.value]||[];
+if(id&&val(id)){row.querySelector('.drug-rate').value=val(id);row.querySelector('.drug-unit').value=un;}
+n++;
+});
+if(algum&&!estado('hemo'))setEstado('hemo','alterado');
 }
 
-function novaEvolucao(){
-if(!confirm('Limpar todos os campos da evolução?'))return;
-$('tab-evolucao').querySelectorAll('input,select,textarea').forEach(el=>{
-if(el.type==='checkbox')el.checked=false;else el.value='';
+/* Ventilação e sedação */
+if(checked('respVM')||checked('ventVM')){
+if(!checked('evRespVM')){$('evRespVM').checked=true;n++;}
+if(checked('conscSedado')&&!checked('evNeuroIntubado')){$('evNeuroIntubado').checked=true;if(!estado('neuro'))setEstado('neuro','alterado');n++;}
+}
+
+garanteUmaLinha();
+atualizaUI();
+toast(n?'Importado do SBAR ('+n+' itens). Confira as datas de inserção.':'Nada a importar — preencha o SBAR primeiro.',n?'':'warn');
+}
+
+function regrasEv(){
+regra('evAvNeuro',()=>checked('evNeuroIntubado'),'sedo');
+regra('evAvNeuro',()=>!checked('evNeuroIntubado')&&estado('neuro')==='normal','vigil');
+regra('evAvResp',()=>checked('evRespVM'),'vm');
+regra('evAvResp',()=>!checked('evRespVM')&&estado('resp')==='normal','espontanea');
+regra('evAvHemo',()=>estado('hemo')!=='normal'&&readDrugs('evVasoList').length>0,'instavel');
+regra('evAvHemo',()=>estado('hemo')==='normal','estavel_sem');
+}
+
+function corBundle(sel){
+sel.classList.remove('st-pend','st-feito','st-nao');
+const c={pend:'st-pend',feito:'st-feito',nao:'st-nao'}[sel.value];
+if(c)sel.classList.add(c);
+}
+
+function uiEv(){
+SIS.forEach(s=>{
+const st=estado(s.k);
+vis($(s.det),st===''||st==='alterado');
+const c=$('chip_'+s.k);
+const intub=s.k==='neuro'&&checked('evNeuroIntubado');
+c.textContent=st?ST_LBL[st]:(intub?'Intubado':'sem status');
+c.className='st-chip '+(st||(intub?'alterado':''));
 });
 document.querySelectorAll('.bundleSel').forEach(corBundle);
-evSistemas.forEach(([,det])=>show($(det)));
-hide($('evSedaWrap'));
 atualizaVent();
-$('evDispList').innerHTML='';$('evAtbList').innerHTML='';$('evCultList').innerHTML='';
-addRow('evDispList',DISP_FIELDS);addRow('evAtbList',ATB_FIELDS);addRow('evCultList',CULT_FIELDS);
-const dh=$('evDataHora');const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());dh.value=n.toISOString().slice(0,16);
-textoEvolucao='';
-$('evResultado').innerHTML='<div class="resultado-vazio">Clique em "Gerar evolução"</div>';
+}
+
+function resetEv(){
+Object.values(LISTAS).forEach(l=>$(l.id).innerHTML='');
+garanteUmaLinha();
+$('evDataHora').value=agoraLocal();
+}
+
+function initEv(){
+/* Segmentos Normal/Alterado/Não avaliado */
+document.querySelectorAll('.seg[data-sis]').forEach(d=>{
+const k=d.dataset.sis;
+d.innerHTML=['normal','alterado','na'].map(v=>'<label><input type="radio" name="st_'+k+'" value="'+v+'"><span>'+ST_LBL[v]+'</span></label>').join('');
+});
+/* Digitar/marcar algo num sistema sem status → "Alterado" */
+SIS.forEach(s=>['input','change'].forEach(ev=>$(s.det).addEventListener(ev,e=>{if(e.isTrusted&&!estado(s.k))setEstado(s.k,'alterado');})));
+$('evSedaWrap').addEventListener('change',e=>{if(e.isTrusted&&!estado('neuro'))setEstado('neuro','alterado');});
+$('evNeuroIntubado').addEventListener('change',e=>{if(e.target.checked&&estado('neuro')!=='na')setEstado('neuro','alterado');});
+$('evTodosNormais').addEventListener('click',()=>{
+const m=SIS.filter(s=>!estado(s.k)&&!(s.k==='neuro'&&checked('evNeuroIntubado')));
+m.forEach(s=>setEstado(s.k,'normal'));
+atualizaUI();
+toast(m.length?m.length+' sistema(s) marcados como normais':'Todos os sistemas já têm status');
+});
+
+/* Profilaxias geradas a partir da lista */
+$('evBundleGrid').innerHTML=BUNDLE.map(([id,rot])=>'<div class="bundle-row"><label for="'+id+'">'+rot+'</label><select id="'+id+'" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>').join('');
+
+/* PO */
+$('evPOD').innerHTML=[['','—'],['poi','PO imediato']].concat(Array.from({length:20},(_,i)=>[String(i+1),(i+1)+'º PO'])).map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
+
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addRow(b.dataset.add)));
+buildDrugGroup('evSedaList',SEDA_DRUGS,'mL/h');
+buildDrugGroup('evVasoList',VASO_DRUGS,'mcg/kg/min',{Vasopressina:'U/min',Adrenalina:'mcg/kg/min'});
+$('evImportar').addEventListener('click',importarSBAR);
+regrasEv();
+resetEv();
+}
+
+/* =====================================================================
+   PAINÉIS: gerar+copiar, PDF, limpar, pré-visualização ao vivo
+   ===================================================================== */
+const PAINEIS={
+sbar:{root:'tab-sbar',out:'resultado',gera:textoSBAR,pdf:'sbar-anestesia.pdf',reset:setDefaultsSBAR,texto:''},
+ev:{root:'tab-ev',out:'evResultado',gera:textoEvolucao,pdf:'evolucao-posop.pdf',reset:resetEv,aviso:avisoEv,texto:''}
+};
+let painelAtivo='sbar';
+const VAZIO='<div class="resultado-vazio">Clique em "Gerar e copiar"</div>';
+
+function render(p){const P=PAINEIS[p];P.texto=P.gera();$(P.out).textContent=P.texto;}
+const ACOES={
+async gerar(p){
+render(p);
+const P=PAINEIS[p];
+const ok=await copiarTexto(P.texto);
+const av=P.aviso?P.aviso():'';
+if(!ok)toast('Não foi possível copiar — selecione o texto manualmente','erro');
+else toast('Copiado'+(av?' · '+av:''),av?'warn':'');
+},
+pdf(p){
+if(!window.jspdf){toast('Biblioteca de PDF indisponível (sem conexão?)','erro');return;}
+render(p);
+salvaPDF(PAINEIS[p].texto,PAINEIS[p].pdf);
+},
+limpar(p){
+if(!confirm('Limpar todos os campos?'))return;
+const P=PAINEIS[p];
+limpaCampos($(P.root));
+P.reset();
+P.texto='';$(P.out).innerHTML=VAZIO;
+atualizaUI();
+}
+};
+
+let tPrev=null;
+function preview(e){
+if(!e||!e.target||!e.target.closest)return;
+const tab=e.target.closest('.tabpanel');
+if(!tab)return;
+const p=tab.id==='tab-sbar'?'sbar':'ev';
+if(!PAINEIS[p].texto)return;
+clearTimeout(tPrev);tPrev=setTimeout(()=>render(p),250);
+}
+
+function atualizaUI(e){
+aplicaRegras();
+syncToggles();
+uiSBAR();
+uiEv();
+preview(e);
 }
 
 function initTabs(){
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-t.classList.add('active');
-const id=t.dataset.tab;
-$('tab-sbar').style.display=id==='sbar'?'block':'none';
-$('tab-evolucao').style.display=id==='evolucao'?'block':'none';
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
+painelAtivo=t.dataset.tab;
+Object.entries(PAINEIS).forEach(([k,P])=>vis($(P.root),k===painelAtivo));
 }));
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-initUI();
-initEvolucao();
+initRadiosDesmarcaveis();
+initSBAR();
+initEv();
 initTabs();
-$('btnGerar').addEventListener('click',gerarRelatorio);
-$('btnCopiar').addEventListener('click',copiar);
-$('btnPDF').addEventListener('click',gerarPDF);
-$('btnNovo').addEventListener('click',novoCaso);
-$('evBtnGerar').addEventListener('click',gerarEvolucao);
-$('evBtnCopiar').addEventListener('click',copiarEvolucao);
-$('evBtnPDF').addEventListener('click',gerarPDFEvolucao);
-$('evBtnNovo').addEventListener('click',novaEvolucao);
+document.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',()=>ACOES[b.dataset.acao](b.dataset.painel)));
+document.addEventListener('change',e=>{if(e.isTrusted&&e.target.dataset)delete e.target.dataset.auto;atualizaUI(e);});
+document.addEventListener('input',atualizaUI);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();ACOES.gerar(painelAtivo);}});
+atualizaUI();
 });
 </script>
 </body>
