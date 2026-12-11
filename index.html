@@ -3,21 +3,34 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>SBAR Anestesia</title>
+<title>SBAR Anestesia &amp; Evolução UTI</title>
 <style>
 :root{
   --accent:#0f766e;--accent-dark:#0b5650;--accent-soft:#ccfbf1;
-  --ink:#0f172a;--ink-2:#475569;--muted:#94a3b8;
-  --bg:#f6f7f8;--card:#ffffff;--line:#e2e8f0;--line-2:#cbd5e1;
-  --ok:#0f766e;--warn:#b45309;--info:#1d4ed8;
+  --ink:#0f172a;--ink-2:#475569;--muted:#64748b;
+  --bg:#f6f7f8;--card:#ffffff;--sub-bg:#f8fafc;--input-bg:#ffffff;--disabled-bg:#f1f5f9;
+  --line:#e2e8f0;--line-2:#cbd5e1;
+  --ok:#0f766e;--warn:#b45309;--warn-bg:#fffbeb;--warn-border:#fde68a;
+  --info:#1d4ed8;--err:#b91c1c;--err-bg:#fef2f2;
   --radius:10px;
 }
+html.dark{
+  --accent:#14b8a6;--accent-dark:#0d9488;--accent-soft:rgba(20,184,166,.22);
+  --ink:#f1f5f9;--ink-2:#cbd5e1;--muted:#94a3b8;
+  --bg:#0b1120;--card:#111827;--sub-bg:#1e293b;--input-bg:#0f172a;--disabled-bg:#1e293b;
+  --line:#1f2937;--line-2:#334155;
+  --ok:#14b8a6;--warn:#fbbf24;--warn-bg:rgba(245,158,11,.14);--warn-border:rgba(245,158,11,.35);
+  --info:#60a5fa;--err:#f87171;--err-bg:rgba(239,68,68,.15);
+}
 *{box-sizing:border-box}
-body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);margin:0;padding:24px 16px;color:var(--ink);line-height:1.55;font-size:15px}
-.container{max-width:920px;margin:0 auto}
+body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);margin:0;padding:24px 16px;color:var(--ink);line-height:1.55;font-size:15px;transition:background .15s,color .15s}
+.container{max-width:940px;margin:0 auto}
 
 header{padding:18px 20px;border-radius:var(--radius);margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent)}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-0.01em}
+.theme-btn{padding:6px 11px;font-size:12.5px;border-radius:8px;border:1px solid var(--line-2);background:var(--sub-bg);color:var(--ink-2);cursor:pointer;font-weight:600}
+.theme-btn:hover{border-color:var(--accent);color:var(--ink)}
 
 .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);margin-bottom:14px}
 details{margin:0}
@@ -34,47 +47,51 @@ details[open] summary{border-bottom:1px solid var(--line);border-radius:var(--ra
 .field{margin-bottom:14px}
 .field:last-child{margin-bottom:0}
 label{font-size:12.5px;color:var(--ink-2);display:block;margin-bottom:5px;font-weight:500}
-input[type="text"],input[type="number"],input[type="date"],input[type="datetime-local"],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;font-family:inherit}
-input:disabled{background:#f1f5f9;color:var(--muted);cursor:not-allowed}
+input[type="text"],input[type="number"],input[type="date"],input[type="datetime-local"],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;font-size:14px;background:var(--input-bg);color:var(--ink);transition:border-color .15s,box-shadow .15s;font-family:inherit}
+input:disabled{background:var(--disabled-bg);color:var(--muted);cursor:not-allowed}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 textarea{min-height:74px;resize:vertical}
 .inline{display:flex;gap:8px;align-items:center}
 .inline>.checkbox-label{flex:0 0 auto}
 .checkbox-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .checkbox-label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);transition:background .15s,border-color .15s;margin:0;color:var(--ink)}
-.checkbox-label:hover{border-color:var(--line-2);background:#f8fafc}
-.checkbox-label:has(input:checked){border-color:var(--accent);background:#f0fdfa}
+.checkbox-label:hover{border-color:var(--line-2);background:var(--sub-bg)}
+.checkbox-label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .checkbox-label input[type="checkbox"],.checkbox-label input[type="radio"]{cursor:pointer;width:15px;height:15px;margin:0;accent-color:var(--accent)}
 .sep{width:1px;background:var(--line-2);margin:2px 4px}
 .divider{height:1px;background:var(--line);margin:18px 0}
-.subsection{background:#f8fafc;padding:14px;border-radius:8px;margin-top:10px;border:1px solid var(--line)}
+.subsection{background:var(--sub-bg);padding:14px;border-radius:8px;margin-top:10px;border:1px solid var(--line)}
 .subsection > label:first-child{font-weight:600;color:var(--ink)}
 .strong{font-weight:600;color:var(--ink);font-size:13.5px;display:block;margin-bottom:6px}
 .hint{font-size:12px;color:var(--muted);margin-top:8px}
 
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
 button{padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;font-family:inherit}
 button.primary{background:var(--accent);color:#fff}
+html.dark button.primary{color:#042f2e}
 button.primary:hover{background:var(--accent-dark)}
-button.secondary{background:#fff;color:var(--ink-2);border-color:var(--line-2)}
-button.secondary:hover{background:#f1f5f9;color:var(--ink)}
+html.dark button.primary:hover{color:#fff}
+button.secondary{background:var(--card);color:var(--ink-2);border-color:var(--line-2)}
+button.secondary:hover{background:var(--sub-bg);color:var(--ink)}
 button.small{padding:7px 12px;font-size:13px}
 
 .badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-size:12px;font-weight:700;color:#fff}
-.badge.s{background:var(--ok)}
-.badge.b{background:var(--info)}
-.badge.a{background:var(--warn)}
+.badge.s{background:#0f766e}
+.badge.b{background:#1d4ed8}
+.badge.a{background:#b45309}
 .badge.r{background:#475569}
 
 h2{margin:22px 0 10px;font-size:15px;font-weight:650;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
-.resultado{white-space:pre-wrap;padding:18px;background:#fff;border-radius:var(--radius);border:1px solid var(--line);min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
+.resultado{white-space:pre-wrap;padding:18px;background:var(--card);border-radius:var(--radius);border:1px solid var(--line);min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
 .resultado-vazio{color:var(--muted);text-align:center;padding:32px;font-style:italic;font-family:inherit}
 @media(max-width:768px){.grid,.grid-3{grid-template-columns:1fr}body{padding:16px 10px}}
 
 .tabs{display:flex;gap:6px;margin-top:14px}
-.tab{padding:9px 14px;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer}
-.tab:hover{background:#f1f5f9}
+.tab{padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer}
+.tab:hover{background:var(--sub-bg)}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+html.dark .tab.active{color:#042f2e}
+
 .block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .block>h3,.block-head h3{margin:0 0 12px;font-size:14px;font-weight:650;color:var(--ink)}
 .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
@@ -85,23 +102,33 @@ h2{margin:22px 0 10px;font-size:15px;font-weight:650;color:var(--ink-2);text-tra
 .bundle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
 .bundle-row label{margin:0;font-size:13.5px;color:var(--ink)}
 .bundle-row select{width:auto;min-width:140px}
-select.st-pend{border-color:var(--warn);color:var(--warn);font-weight:700;background:#fffbeb}
+select.st-pend{border-color:var(--warn);color:var(--warn);font-weight:700;background:var(--warn-bg)}
 select.st-feito{border-color:var(--accent);color:var(--accent)}
 select.st-nao{color:var(--muted)}
+
 .rep-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:9px 0;border-bottom:1px dashed var(--line)}
 .rep-row>select,.rep-row>input[type=text]{flex:1;min-width:130px}
 .rep-row input[type=date]{min-width:150px}
 .rep-field{display:flex;flex-direction:column;gap:3px}
 .rep-field>label{font-size:11px;color:var(--muted);margin:0}
-.rep-rm{background:#fff;border:1px solid var(--line-2);color:var(--ink-2);border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer;flex:0 0 auto;line-height:1}
-.rep-rm:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.rep-rm{background:var(--card);border:1px solid var(--line-2);color:var(--ink-2);border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer;flex:0 0 auto;line-height:1}
+.rep-rm:hover{background:var(--err-bg);border-color:var(--err);color:var(--err)}
 .rep-add{margin-top:12px}
-.drug-row{display:flex;align-items:center;gap:10px;padding:4px 0}
-.drug-row .checkbox-label{flex:0 0 auto;min-width:160px;border:none;padding:4px 0;background:none}
-.drug-row .drug-rate{flex:0 0 90px;min-width:70px}
-.drug-row .drug-unit{flex:0 0 auto;width:auto;min-width:120px}
-.vent-info{font-size:12.5px;color:var(--ink-2);margin-top:10px;padding:8px 11px;background:#f1f5f9;border-radius:8px}
-.vent-info.warn{background:#fffbeb;color:var(--warn);font-weight:600;border:1px solid #fde68a}
+
+/* Drogas em infusão / DVA */
+.drug-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.drug-row:last-child{border-bottom:none}
+.drug-row .checkbox-label{flex:0 0 auto;min-width:155px;border:none;padding:4px 0;background:none}
+.drug-row .drug-rate{flex:0 0 88px;min-width:75px}
+.drug-row .drug-unit{flex:0 0 auto;width:auto;min-width:118px}
+.drug-row .drug-conc-sel{flex:0 1 auto;width:auto;min-width:175px}
+.drug-row .drug-conc-val{flex:0 0 84px;min-width:72px}
+.drug-row .drug-conc-lbl{font-size:12px;color:var(--muted)}
+.drug-calc{font-size:12.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:6px;white-space:nowrap}
+.drug-calc:empty{display:none}
+
+.vent-info{font-size:12.5px;color:var(--ink-2);margin-top:10px;padding:8px 11px;background:var(--sub-bg);border-radius:8px;border:1px solid var(--line)}
+.vent-info.warn{background:var(--warn-bg);color:var(--warn);font-weight:600;border-color:var(--warn-border)}
 .vent-info:empty{display:none}
 
 /* Normal / Alterado / Não avaliado */
@@ -110,26 +137,39 @@ select.st-nao{color:var(--muted)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg span{display:block;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;border-right:1px solid var(--line-2);user-select:none;transition:background .15s}
 .seg label:last-child span{border-right:none}
-.seg span:hover{background:#f1f5f9}
+.seg span:hover{background:var(--sub-bg)}
 .seg input:checked+span{background:var(--accent);color:#fff}
-.seg input[value=alterado]:checked+span{background:var(--warn)}
-.seg input[value=na]:checked+span{background:#64748b}
-.st-chip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:auto;background:#fef2f2;color:#b91c1c}
-.st-chip.normal{background:var(--accent-soft);color:var(--accent-dark)}
-.st-chip.alterado{background:#fef3c7;color:var(--warn)}
-.st-chip.na{background:#e2e8f0;color:#475569}
+html.dark .seg input:checked+span{color:#042f2e}
+.seg input[value=alterado]:checked+span{background:#d97706;color:#fff}
+.seg input[value=na]:checked+span{background:#64748b;color:#fff}
+.st-chip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:auto;background:var(--err-bg);color:var(--err)}
+.st-chip.normal{background:var(--accent-soft);color:var(--accent)}
+.st-chip.alterado{background:var(--warn-bg);color:var(--warn)}
+.st-chip.na{background:var(--sub-bg);color:var(--muted);border:1px solid var(--line-2)}
 .sis-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center;border:1px solid var(--line-2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.toast.warn{background:var(--warn)}
+.toast.warn{background:#b45309}
 .toast.erro{background:#b91c1c}
+
+/* Impressão / Exportação PDF nativa (100% offline, vetorial, sem dependências externas) */
+#printArea{display:none}
+@media print{
+  @page{margin:15mm;size:A4 portrait}
+  body{background:#fff !important;color:#000 !important;padding:0 !important;margin:0 !important}
+  .container,.toast{display:none !important}
+  #printArea{display:block !important;font-family:'Courier New',Courier,monospace;font-size:10.5pt;line-height:1.45;color:#000;white-space:pre-wrap;word-wrap:break-word}
+}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<h1>Ferramentas de Anestesia</h1>
+<div class="header-top">
+<h1>Ferramentas de Anestesia &amp; UTI</h1>
+<button type="button" class="theme-btn" id="themeToggle" title="Alternar tema claro/escuro">🌙 Modo escuro</button>
+</div>
 <div class="tabs">
 <button class="tab active" data-tab="sbar">SBAR — Passagem</button>
 <button class="tab" data-tab="ev">Evolução UTI / Pós-op</button>
@@ -241,6 +281,7 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" id="monPAI"/> PAI</label>
 <label class="checkbox-label"><input type="checkbox" id="monPVC"/> PVC</label>
 <label class="checkbox-label"><input type="checkbox" id="monBIS"/> BIS</label>
+<label class="checkbox-label"><input type="checkbox" id="monTof"/> TOF</label>
 <label class="checkbox-label"><input type="checkbox" id="monOutrosChk" data-toggle="monOutrosTxt"/> Outros</label>
 </div>
 <input type="text" id="monOutrosTxt" style="display:none;margin-top:8px" placeholder="Especifique"/>
@@ -305,25 +346,14 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" id="hemoArritmia"/> Arritmia</label>
 </div>
 <div id="vasoDet" style="display:none;margin-top:10px">
-<div class="checkbox-group">
-<label class="checkbox-label"><input type="checkbox" value="Noradrenalina" class="vasoChk"/> Noradrenalina</label>
-<label class="checkbox-label"><input type="checkbox" value="Vasopressina" class="vasoChk"/> Vasopressina</label>
-<label class="checkbox-label"><input type="checkbox" value="Dobutamina" class="vasoChk"/> Dobutamina</label>
-<label class="checkbox-label"><input type="checkbox" value="Nitroglicerina" class="vasoChk"/> Nitroglicerina</label>
-<label class="checkbox-label"><input type="checkbox" value="Nitroprussiato" class="vasoChk"/> Nitroprussiato</label>
-<label class="checkbox-label"><input type="checkbox" id="vasoOutrosChk" data-toggle="vasoOutrosTxt"/> Outros</label>
-</div>
-<input type="text" id="vasoOutrosTxt" style="display:none;margin-top:8px" placeholder="Especifique"/>
-<label style="margin-top:10px">Doses (mcg/kg/min; vasopressina em U/min)</label>
-<div class="grid-3">
-<input type="number" id="doseNorad" placeholder="Norad" step="0.01" min="0"/>
-<input type="number" id="doseVasop" placeholder="Vasop (U/min)" step="0.01" min="0"/>
-<input type="number" id="doseDobu" placeholder="Dobu" step="0.1" min="0"/>
-<input type="number" id="doseNitro" placeholder="Nitro" step="0.01" min="0"/>
-<input type="number" id="doseNitrop" placeholder="Nitrop" step="0.01" min="0"/>
+<div class="hint" style="margin:0 0 8px">Informe a dose direta (mcg/kg/min ou U/min) ou a vazão em mL/h com a diluição (peso no Background converte automaticamente).</div>
+<div id="sbarVasoList"></div>
+<div class="inline" style="margin-top:8px">
+<label class="checkbox-label"><input type="checkbox" id="vasoOutrosChk" data-toggle="vasoOutrosTxt"/> Outras DVA</label>
+<input type="text" id="vasoOutrosTxt" style="display:none" placeholder="Especifique droga e dose/vazão"/>
 </div>
 </div>
-<input type="text" id="hemoObs" placeholder="Observações" style="margin-top:10px"/>
+<input type="text" id="hemoObs" placeholder="Observações hemodinâmicas" style="margin-top:10px"/>
 </div>
 </div>
 
@@ -406,6 +436,17 @@ select.st-nao{color:var(--muted)}
 <label class="checkbox-label"><input type="checkbox" id="usoVasoTransp"/> Drogas vasoativas em bomba</label>
 </div></div>
 
+<div class="field"><label>Bloqueio neuromuscular (transporte)</label>
+<div class="checkbox-group">
+<label class="checkbox-label"><input type="radio" name="bnm" id="bnmNao" value="nao"/> Não utilizado</label>
+<label class="checkbox-label"><input type="radio" name="bnm" id="bnmRevertido" value="revertido"/> Revertido (TOF >= 0,9 / clínica)</label>
+<label class="checkbox-label"><input type="radio" name="bnm" id="bnmResidual" value="residual" data-toggle="bnmDetWrap"/> BNM residual / manter sedação e VM</label>
+</div>
+<div id="bnmDetWrap" style="display:none;margin-top:8px">
+<input type="text" id="bnmObs" placeholder="Ex: Rocurônio 50 mg às 16:30, não revertido — manter sedado em VM"/>
+</div>
+</div>
+
 <div class="field"><label>Transporte — dispositivos</label><div class="checkbox-group">
 <label class="checkbox-label"><input type="checkbox" id="dispAVP" data-toggle="dispAVPwrap dispDetalhes"/> Acesso venoso periférico</label>
 <label class="checkbox-label"><input type="checkbox" id="dispCVC" data-toggle="dispCVCwrap dispDetalhes"/> CVC</label>
@@ -447,8 +488,9 @@ select.st-nao{color:var(--muted)}
 <button class="primary" data-acao="gerar" data-painel="sbar">Gerar e copiar</button>
 <button class="secondary" data-acao="pdf" data-painel="sbar">PDF</button>
 <button class="secondary" data-acao="limpar" data-painel="sbar">Limpar</button>
+<label class="checkbox-label" style="margin-left:auto"><input type="checkbox" id="sbarKeepUnicode"/> Manter símbolos especiais (O₂, Δ, ═)</label>
 </div>
-<div class="hint">Atalho: Ctrl/⌘ + Enter. Depois de gerado, o relatório se atualiza sozinho conforme você edita.</div>
+<div class="hint">Por padrão, o texto copiado já sai limpo (ASCII) para não quebrar em prontuários eletrônicos. Atalho: Ctrl/⌘ + Enter.</div>
 </div>
 </details>
 
@@ -464,13 +506,16 @@ select.st-nao{color:var(--muted)}
 <div class="block-head"><h3>Identificação</h3><button type="button" class="secondary small" id="evImportar">⇩ Importar do SBAR</button></div>
 <div class="grid">
 <div class="field"><label>Nome do paciente</label><input id="evNome" type="text" placeholder="Ex: Maria Souza"/></div>
-<div class="field"><label>Sexo, idade e altura</label><div class="inline"><select id="evSexo"><option value="">Sexo</option><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select><input id="evIdade" type="number" placeholder="Idade" min="0" max="120"/><input id="evAltura" type="number" placeholder="Altura (cm)" min="100" max="220"/></div></div>
+<div class="field"><label>Sexo e Idade</label><div class="inline"><select id="evSexo"><option value="">Sexo</option><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select><input id="evIdade" type="number" placeholder="Idade" min="0" max="120"/></div></div>
 </div>
 <div class="grid">
+<div class="field"><label>Peso real (kg) e Altura (cm)</label><div class="inline"><input id="evPeso" type="number" placeholder="Peso (kg)" min="0" step="0.1"/><input id="evAltura" type="number" placeholder="Altura (cm)" min="100" max="220"/></div></div>
 <div class="field"><label>Data/hora da avaliação</label><input id="evDataHora" type="datetime-local"/></div>
-<div class="field"><label>Pós-operatório</label><select id="evPOD"></select></div>
 </div>
+<div class="grid">
+<div class="field"><label>Pós-operatório</label><select id="evPOD"></select></div>
 <div class="field"><label>Procedimento realizado</label><input id="evProc" type="text" placeholder="Ex: Laparotomia exploradora"/></div>
+</div>
 </div>
 
 <div class="block alert">
@@ -534,7 +579,7 @@ select.st-nao{color:var(--muted)}
 <div class="field"><label>Lactato / perfusão</label><input id="evHemoLactato" type="text" placeholder="Ex: lactato 1,8"/></div>
 </div>
 <div class="subsection">
-<label>Drogas vasoativas</label>
+<label>Drogas vasoativas (selecione mL/h com diluição para cálculo automático em mcg/kg/min)</label>
 <div id="evVasoList"></div>
 </div>
 <div class="field" style="margin-top:10px"><label>Observações</label><input id="evHemoObs" type="text" placeholder="Ex: ausculta, TEC, extremidades"/></div>
@@ -579,10 +624,18 @@ select.st-nao{color:var(--muted)}
 <div class="seg" data-sis="renal"></div>
 <div class="grid" style="margin-bottom:10px">
 <div class="field"><label>Entradas (mL)</label><input id="evRenalBalPos" type="text" inputmode="decimal" placeholder="Ex: 2400"/></div>
-<div class="field"><label>Saídas (mL)</label><input id="evRenalBalNeg" type="text" inputmode="decimal" placeholder="Ex: 1800"/></div>
+<div class="field"><label>Saídas totais (mL)</label><input id="evRenalBalNeg" type="text" inputmode="decimal" placeholder="Ex: 1800"/></div>
+</div>
+<div class="subsection" style="margin-bottom:10px">
+<label>Cálculo de débito urinário (mL/kg/h)</label>
+<div class="grid-3">
+<div class="field"><label>Volume urinário (mL)</label><input id="evDiureseVol" type="text" inputmode="decimal" placeholder="Ex: 950"/></div>
+<div class="field"><label>Período (horas)</label><input id="evDiureseHoras" type="text" inputmode="decimal" value="24" placeholder="Ex: 24"/></div>
+<div class="field"><label>Obs / descrição livre</label><input id="evRenalDiurese" type="text" placeholder="Ex: oligúria nas últimas 6h"/></div>
+</div>
+<div id="evDiureseInfo" class="vent-info"></div>
 </div>
 <div id="evRenalDet" class="grid">
-<div class="field"><label>Diurese</label><input id="evRenalDiurese" type="text" placeholder="Ex: 0,8 mL/kg/h"/></div>
 <div class="field"><label>Função renal / eletrólitos</label><input id="evRenalLabs" type="text" placeholder="Ex: Cr 1,0 / K 4,2"/></div>
 <div class="field"><label>Glicemia</label><input id="evRenalGlic" type="text" placeholder="Ex: 130 mg/dL"/></div>
 </div>
@@ -691,8 +744,9 @@ select.st-nao{color:var(--muted)}
 <button class="primary" data-acao="gerar" data-painel="ev">Gerar e copiar</button>
 <button class="secondary" data-acao="pdf" data-painel="ev">PDF</button>
 <button class="secondary" data-acao="limpar" data-painel="ev">Limpar</button>
+<label class="checkbox-label" style="margin-left:auto"><input type="checkbox" id="evKeepUnicode"/> Manter símbolos especiais (O₂, Δ, ═)</label>
 </div>
-<div class="hint">Atalho: Ctrl/⌘ + Enter.</div>
+<div class="hint">Por padrão, o texto copiado já sai limpo (ASCII) para não quebrar em prontuários eletrônicos. Atalho: Ctrl/⌘ + Enter.</div>
 </div>
 
 <h2>Evolução</h2>
@@ -701,9 +755,9 @@ select.st-nao{color:var(--muted)}
 </div><!-- /tab-ev -->
 </div>
 
+<div id="printArea"></div>
 <div id="toast" class="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* =====================================================================
    UTILITÁRIOS
@@ -716,20 +770,18 @@ const checked=id=>$(id)?.checked||false;
 const val=id=>$(id)?.value?.trim()||'';
 const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
 const ponto=t=>/[.!?]$/.test(t)?t:t+'.';
-/* Junta partes de um sistema numa linha "Nome: a; b; c." (vazio se nada) */
 const linhaSis=(nome,partes)=>{const p=partes.filter(Boolean);return p.length?nome+': '+p.join('; ')+'.':'';};
 
-/* Concordância de gênero (SBAR e Evolução) */
 const g=(m,f)=>val('sexo')==='feminino'?f:m;
 const gEv=(m,f)=>val('evSexo')==='feminino'?f:m;
 
-/* Minúscula só na 1ª letra, e só se não for sigla (preserva IAM, DPOC, CPRE, O₂...) */
 function lc(t){
 if(!t)return t;
 if(/^\S[^a-zà-ÿ\s]/.test(t))return t;
 return t.charAt(0).toLowerCase()+t.slice(1);
 }
-function num(v){if(!v)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;}
+function num(v){if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;}
+const fmtNum=(n,dec=2)=>n.toFixed(dec).replace('.',',');
 const p2=n=>String(n).padStart(2,'0');
 function agoraLocal(){const n=new Date();return n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate())+'T'+p2(n.getHours())+':'+p2(n.getMinutes());}
 function hojeISO(){return (val('evDataHora')||agoraLocal()).slice(0,10);}
@@ -741,20 +793,30 @@ if(isNaN(d))return v;
 return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes());
 }
 
-/* Limpa um painel: checkbox/radio desmarcado, select volta à opção padrão, campos reabilitados */
 function limpaCampos(root){
 root.querySelectorAll('input,select,textarea').forEach(el=>{
 el.disabled=false;delete el.dataset.auto;
 if(el.type==='checkbox'||el.type==='radio')el.checked=el.defaultChecked;
 else if(el.tagName==='SELECT'){const d=Array.from(el.options).find(o=>o.defaultSelected)||el.options[0];el.value=d?d.value:'';}
-else el.value='';
+else el.value=el.defaultValue||'';
 });
 }
 
 function toast(msg,tipo){
 const t=$('toast');
 t.textContent=msg;t.className='toast show'+(tipo?' '+tipo:'');
-clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',2800);
+clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3000);
+}
+
+/* Normaliza símbolos Unicode para ASCII limpo (padrão para prontuários eletrônicos) */
+function limparTextoASCII(t){
+return t
+.replace(/═/g,'=')
+.replace(/₀/g,'0').replace(/₂/g,'2').replace(/₃/g,'3').replace(/²/g,'2')
+.replace(/−/g,'-').replace(/·/g,'-').replace(/≈/g,'~')
+.replace(/Δ/g,'Delta ')
+.replace(/⚠/g,'[!]').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/°/g,' graus')
+.replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 }
 
 async function copiarTexto(t){
@@ -766,32 +828,37 @@ ta.remove();return ok;
 }
 }
 
-/* PDF com quebra de página; converte símbolos que a fonte padrão do jsPDF não tem */
-function paraPDF(t){
-return t
-.replace(/₀/g,'0').replace(/₂/g,'2').replace(/₃/g,'3').replace(/²/g,'2')
-.replace(/−/g,'-').replace(/·/g,'-').replace(/≈/g,'~')
-.replace(/Δ/g,'Delta ')
-.replace(/⚠/g,'[!]').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/°/g,' graus')
-.replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+/* Exportação nativa via janela de impressão do navegador (100% offline, vetorial) */
+function geraPDFNativo(texto,titulo){
+const area=$('printArea');
+const prevTitle=document.title;
+area.textContent=texto;
+document.title=titulo;
+window.print();
+document.title=prevTitle;
 }
-function salvaPDF(texto,arquivo){
-const{jsPDF}=window.jspdf;
-const doc=new jsPDF();
-doc.setFont('courier');doc.setFontSize(10);
-const lh=4.6,top=15,bottom=doc.internal.pageSize.getHeight()-15;
-let y=top;
-doc.splitTextToSize(paraPDF(texto),180).forEach(l=>{
-if(y>bottom){doc.addPage();y=top;}
-doc.text(l,15,y);y+=lh;
+
+/* =====================================================================
+   MODO ESCURO
+   ===================================================================== */
+function initTema(){
+const btn=$('themeToggle');
+const saved=localStorage.getItem('sbar_theme');
+const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+const apply=dark=>{
+document.documentElement.classList.toggle('dark',dark);
+btn.textContent=dark?'☀️ Modo claro':'🌙 Modo escuro';
+};
+apply(saved?saved==='dark':prefersDark);
+btn.addEventListener('click',()=>{
+const next=!document.documentElement.classList.contains('dark');
+localStorage.setItem('sbar_theme',next?'dark':'light');
+apply(next);
 });
-doc.save(arquivo);
 }
 
 /* =====================================================================
    MOSTRAR/ESCONDER DECLARATIVO
-   data-toggle="id1 id2": alvo visível se QUALQUER controlador estiver marcado
-   data-hide="id":        alvo escondido se o controlador estiver marcado
    ===================================================================== */
 function syncToggles(){
 const mapa=new Map();
@@ -803,7 +870,6 @@ document.querySelectorAll('[data-toggle],[data-hide]').forEach(el=>{
 mapa.forEach((v,t)=>vis($(t),(v.s.length?v.s.some(e=>e.checked):true)&&!v.h.some(e=>e.checked)));
 }
 
-/* Botões de opção desmarcáveis: clicar de novo na opção marcada desmarca */
 function initRadiosDesmarcaveis(){
 document.addEventListener('pointerdown',e=>{
 const lab=e.target.closest('label');
@@ -819,10 +885,7 @@ r.dataset.prev='';
 }
 
 /* =====================================================================
-   REGRAS AUTOMÁTICAS (A → R no SBAR; sistemas → avaliação na Evolução)
-   Agem só na transição da fonte: quando a fonte liga, marcam o alvo;
-   quando desliga, desmarcam só se foram elas que marcaram.
-   Mexer manualmente no alvo apaga a marca "auto".
+   REGRAS AUTOMÁTICAS
    ===================================================================== */
 const REGRAS=[];
 const regra=(alvo,fonte,valor)=>REGRAS.push({alvo,fonte,valor,prev:false});
@@ -841,25 +904,232 @@ REGRAS.forEach(r=>{const cur=!!r.fonte();if(cur!==r.prev){setAuto($(r.alvo),cur,
 }
 
 /* =====================================================================
+   DVA & DILUIÇÕES PRÉ-DEFINIDAS + CÁLCULO AUTOMÁTICO (mL/h -> mcg/kg/min ou U/min)
+   ===================================================================== */
+const VASO_PRESETS={
+Noradrenalina:{
+  defUnit:'mL/h',
+  concUnit:'mcg/mL',
+  doseUnit:'mcg/kg/min',
+  useWeight:true,
+  presets:[
+    {v:'64',l:'64 mcg/mL (4 amp 4mg / 250 mL)'},
+    {v:'32',l:'32 mcg/mL (2 amp 4mg / 250 mL)'},
+    {v:'16',l:'16 mcg/mL (1 amp 4mg / 250 mL)'},
+    {v:'40',l:'40 mcg/mL (1 amp 4mg / 100 mL)'}
+  ]
+},
+Vasopressina:{
+  defUnit:'mL/h',
+  concUnit:'U/mL',
+  doseUnit:'U/min',
+  useWeight:false,
+  presets:[
+    {v:'0.2',l:'0,2 U/mL (1 amp 20U / 100 mL)'}
+  ]
+},
+Dobutamina:{
+  defUnit:'mL/h',
+  concUnit:'mcg/mL',
+  doseUnit:'mcg/kg/min',
+  useWeight:true,
+  presets:[
+    {v:'1000',l:'1000 mcg/mL (1 amp 250mg / 250 mL)'},
+    {v:'2000',l:'2000 mcg/mL (2 amp 250mg / 250 mL)'}
+  ]
+},
+Nitroglicerina:{
+  defUnit:'mL/h',
+  concUnit:'mcg/mL',
+  doseUnit:'mcg/kg/min',
+  useWeight:true,
+  presets:[
+    {v:'200',l:'200 mcg/mL (1 amp 50mg / 250 mL)'},
+    {v:'100',l:'100 mcg/mL (1 amp 25mg / 250 mL)'}
+  ]
+},
+Nitroprussiato:{
+  defUnit:'mL/h',
+  concUnit:'mcg/mL',
+  doseUnit:'mcg/kg/min',
+  useWeight:true,
+  presets:[
+    {v:'200',l:'200 mcg/mL (1 amp 50mg / 250 mL)'}
+  ]
+},
+Adrenalina:{
+  defUnit:'mL/h',
+  concUnit:'mcg/mL',
+  doseUnit:'mcg/kg/min',
+  useWeight:true,
+  presets:[
+    {v:'60',l:'60 mcg/mL (6 amp 1mg / 100 mL)'},
+    {v:'24',l:'24 mcg/mL (6 amp 1mg / 250 mL)'}
+  ]
+}
+};
+
+const VASO_DRUGS_SBAR=['Noradrenalina','Vasopressina','Dobutamina','Nitroglicerina','Nitroprussiato','Adrenalina'];
+const VASO_DRUGS_EV=['Noradrenalina','Vasopressina','Adrenalina','Dobutamina','Dopamina','Nitroglicerina','Nitroprussiato'];
+const SEDA_DRUGS=['Propofol','Fentanil','Midazolam','Dexmedetomidina','Remifentanil','Cetamina','Morfina'];
+const RATE_UNITS_SEDA=['mL/h','mcg/kg/min','mcg/kg/h','mg/kg/h','mcg/min','mg/h'];
+
+function buildDrugGroup(containerId,drugs,defUnit,isVaso=false){
+const c=$(containerId);
+drugs.forEach(d=>{
+const row=document.createElement('div');row.className='drug-row';row.dataset.nome=d;
+const lab=document.createElement('label');lab.className='checkbox-label';
+const cb=document.createElement('input');cb.type='checkbox';
+lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+d));
+
+const rate=document.createElement('input');rate.type='text';rate.inputMode='decimal';rate.placeholder='dose/vazão';rate.className='drug-rate';
+
+const unit=document.createElement('select');unit.className='drug-unit';
+const preset=isVaso?VASO_PRESETS[d]:null;
+const unitsList=isVaso?['mL/h','mcg/kg/min','U/min','mcg/min']:RATE_UNITS_SEDA;
+const chosenDef=preset?preset.defUnit:defUnit;
+
+unitsList.forEach(u=>{
+const o=document.createElement('option');o.value=u;o.textContent=u;
+if(u===chosenDef){o.selected=true;o.defaultSelected=true;}
+unit.appendChild(o);
+});
+
+row.append(lab,rate,unit);
+
+if(isVaso){
+const concSel=document.createElement('select');concSel.className='drug-conc-sel';
+const optNone=document.createElement('option');optNone.value='';optNone.textContent='Diluição / concentração';
+concSel.appendChild(optNone);
+if(preset&&preset.presets){
+preset.presets.forEach((p,idx)=>{
+const o=document.createElement('option');o.value=p.v;o.textContent=p.l;
+if(idx===0){o.selected=true;o.defaultSelected=true;}
+concSel.appendChild(o);
+});
+}
+const optCustom=document.createElement('option');optCustom.value='custom';optCustom.textContent='Outra (digitar)...';
+concSel.appendChild(optCustom);
+
+const concVal=document.createElement('input');concVal.type='text';concVal.inputMode='decimal';
+concVal.placeholder=preset?preset.concUnit:'mcg/mL';
+concVal.className='drug-conc-val';
+concVal.style.display='none';
+
+const concLbl=document.createElement('span');concLbl.className='drug-conc-lbl';
+concLbl.textContent=preset?preset.concUnit:'mcg/mL';
+concLbl.style.display='none';
+
+const badge=document.createElement('span');badge.className='drug-calc';
+
+concSel.addEventListener('change',()=>{
+const isCustom=concSel.value==='custom';
+concVal.style.display=isCustom?'':'none';
+concLbl.style.display=isCustom?'':'none';
+if(isCustom)concVal.focus();
+});
+
+unit.addEventListener('change',()=>{
+const isMl=unit.value==='mL/h';
+concSel.style.display=isMl?'':'none';
+const isCustom=isMl&&concSel.value==='custom';
+concVal.style.display=isCustom?'':'none';
+concLbl.style.display=isCustom?'':'none';
+});
+
+row.append(concSel,concVal,concLbl,badge);
+}
+
+c.appendChild(row);
+});
+}
+
+function calcVasoRow(row,pesoKg){
+const d=row.dataset.nome;
+const rate=num(row.querySelector('.drug-rate')?.value);
+const unit=row.querySelector('.drug-unit')?.value||'';
+const concSel=row.querySelector('.drug-conc-sel');
+const concVal=row.querySelector('.drug-conc-val');
+const badge=row.querySelector('.drug-calc');
+const preset=VASO_PRESETS[d]||{concUnit:'mcg/mL',doseUnit:'mcg/kg/min',useWeight:true};
+
+if(unit!=='mL/h'){
+if(badge)badge.textContent='';
+return {rate,unit,conc:null,concUnit:preset.concUnit,calcDose:null,calcUnit:preset.doseUnit};
+}
+
+const conc=concSel?.value==='custom'?num(concVal?.value):num(concSel?.value);
+let calcDose=null;
+if(rate!=null&&rate>0&&conc!=null&&conc>0){
+if(preset.useWeight){
+if(pesoKg!=null&&pesoKg>0)calcDose=(rate*conc)/(60*pesoKg);
+}else{
+calcDose=(rate*conc)/60;
+}
+}
+
+if(badge){
+if(calcDose!=null){
+const dec=preset.doseUnit==='U/min'?3:2;
+badge.textContent='≈ '+fmtNum(calcDose,dec)+' '+preset.doseUnit;
+}else if(rate!=null&&rate>0&&conc!=null&&conc>0&&preset.useWeight&&(pesoKg==null||pesoKg<=0)){
+badge.textContent='informe o peso';
+}else{
+badge.textContent='';
+}
+}
+return {rate,unit,conc,concUnit:preset.concUnit,calcDose,calcUnit:preset.doseUnit};
+}
+
+function atualizaVasosUI(containerId,pesoId){
+const pesoKg=num(val(pesoId));
+$(containerId)?.querySelectorAll('.drug-row').forEach(r=>calcVasoRow(r,pesoKg));
+}
+
+function readDrugs(containerId,pesoId=null){
+const pesoKg=pesoId?num(val(pesoId)):null;
+return Array.from($(containerId).querySelectorAll('.drug-row'))
+.filter(r=>r.querySelector('input[type=checkbox]').checked)
+.map(r=>{
+const nome=r.dataset.nome;
+const info=calcVasoRow(r,pesoKg);
+return {nome,...info};
+});
+}
+
+function fmtDrugs(list){
+return list.map(d=>{
+let s=d.nome.toLowerCase();
+if(d.rate!=null){
+s+=' '+fmtNum(d.rate,d.rate%1===0?0:2).replace(/,00$/,'')+' '+d.unit;
+if(d.unit==='mL/h'){
+const extras=[];
+if(d.conc!=null)extras.push('sol. '+fmtNum(d.conc,d.conc%1===0?0:2)+' '+d.concUnit);
+if(d.calcDose!=null){
+const dec=d.calcUnit==='U/min'?3:2;
+extras.push('≈ '+fmtNum(d.calcDose,dec)+' '+d.calcUnit);
+}
+if(extras.length)s+=' ('+extras.join(' | ')+')';
+}
+}
+return s;
+}).join(', ');
+}
+
+/* =====================================================================
    SBAR
    ===================================================================== */
 const veioIntubado=()=>['uti','emergencia'].includes(val('origem'))&&checked('chegaIntubado');
 const fezAG=()=>checked('agBalanceada')||checked('tiva');
 const temTraq=()=>checked('respTraq')||(fezAG()&&!veioIntubado()&&val('deviceType')==='traq');
 
-/* Drogas vasoativas do intraoperatório com dose e unidade correta */
-const VASO_DOSE={Noradrenalina:['doseNorad','mcg/kg/min'],Vasopressina:['doseVasop','U/min'],Dobutamina:['doseDobu','mcg/kg/min'],Nitroglicerina:['doseNitro','mcg/kg/min'],Nitroprussiato:['doseNitrop','mcg/kg/min']};
-function listaVasos(){
-const vasos=[];
-document.querySelectorAll('.vasoChk:checked').forEach(cb=>{
-const [id,un]=VASO_DOSE[cb.value]||[];
-const d=id?val(id):'';
-vasos.push(cb.value.toLowerCase()+(d?' '+d+' '+un:''));
-});
-if(checked('vasoOutrosChk')&&val('vasoOutrosTxt'))vasos.push(lc(val('vasoOutrosTxt')));
-return vasos;
+function listaVasosSBAR(){
+const list=readDrugs('sbarVasoList','peso');
+const out=list.length?[fmtDrugs(list)]:[];
+if(checked('vasoOutrosChk')&&val('vasoOutrosTxt'))out.push(lc(val('vasoOutrosTxt')));
+return out;
 }
-const usaVaso=()=>checked('hemoInstavel')&&checked('usoVaso')&&listaVasos().length>0;
+const usaVaso=()=>checked('hemoInstavel')&&checked('usoVaso')&&listaVasosSBAR().length>0;
 
 function regrasSBAR(){
 regra('usoVasoTransp',usaVaso);
@@ -867,7 +1137,7 @@ regra('monitContinua',()=>checked('respVM')||usaVaso());
 regra('ventVM',()=>checked('respVM'));
 regra('ventEsp',()=>checked('respEspont'));
 regra('ventO2',()=>checked('respO2'));
-regra('conscSedado',()=>checked('respVM'));
+regra('conscSedado',()=>checked('respVM')||checked('bnmResidual'));
 regra('dispTOT',()=>checked('respVM')&&!temTraq()&&val('deviceType')!=='ml');
 regra('dispTraq',temTraq);
 regra('dispPAI',()=>checked('monPAI'));
@@ -876,11 +1146,11 @@ regra('dispCatPerid',()=>checked('bloqueioNeuro')&&checked('peridural')&&checked
 }
 
 function initSBAR(){
-/* Comorbidades: itens, "Sem" e "Desconhecidas" se excluem */
 const limpaComorbs=()=>document.querySelectorAll('.comorb').forEach(cb=>cb.checked=false);
 $('semComorb').addEventListener('change',e=>{if(e.target.checked){limpaComorbs();$('comorbDesc').checked=false;}});
 $('comorbDesc').addEventListener('change',e=>{if(e.target.checked){limpaComorbs();$('semComorb').checked=false;}});
 document.querySelectorAll('.comorb').forEach(cb=>cb.addEventListener('change',e=>{if(e.target.checked){$('semComorb').checked=false;$('comorbDesc').checked=false;}}));
+buildDrugGroup('sbarVasoList',VASO_DRUGS_SBAR,'mL/h',true);
 regrasSBAR();
 setDefaultsSBAR();
 }
@@ -890,12 +1160,14 @@ $('monitorPadrao').checked=true;
 $('hemoEstavel').checked=true;
 $('vmVc').value=500;$('vmFr').value=12;$('vmFiO2').value='0,5';$('vmPeep').value=5;$('vmDelta').value='<15';
 $('cormack').value='I';$('rima').value=20;
+atualizaVasosUI('sbarVasoList','peso');
 }
 
 function uiSBAR(){
 vis($('origemDetalhes'),['uti','emergencia'].includes(val('origem')));
 vis($('inducaoCampos'),fezAG()&&!veioIntubado());
 ['alergias','medicacoes'].forEach(id=>{const d=checked(id+'Desc');$(id).disabled=d;if(d)$(id).value='';});
+atualizaVasosUI('sbarVasoList','peso');
 }
 
 function gerarSituacao(){
@@ -944,7 +1216,6 @@ return L.join('\n');
 function gerarAvaliacao(){
 const L=[];
 
-/* Técnica */
 const tipos=[];
 if(checked('agBalanceada'))tipos.push('anestesia geral balanceada com '+(val('agenteInal')||'sevoflurano'));
 if(checked('tiva'))tipos.push('anestesia venosa total');
@@ -960,17 +1231,16 @@ if(val('periduralObs'))neuro.push(val('periduralObs'));
 if(checked('bloqueioNeuro')&&neuro.length)tipos.push('bloqueio de neuroeixo ('+neuro.join('; ')+')');
 if(tipos.length)L.push('Realizada '+tipos.join(' associada a ')+'.');
 
-/* Monitorização */
 const mon=[];
 if(checked('monitorPadrao')){mon.push('ECG','SpO₂','capnografia');if(!checked('monPAI'))mon.push('PNI');}
 if(checked('monTemp'))mon.push('temperatura');
 if(checked('monPAI'))mon.push('PAI');
 if(checked('monPVC'))mon.push('PVC');
 if(checked('monBIS'))mon.push('BIS');
+if(checked('monTof'))mon.push('TOF');
 if(checked('monOutrosChk')&&val('monOutrosTxt'))mon.push(val('monOutrosTxt'));
 if(mon.length)L.push('Monitorização: '+mon.join(', ')+'.');
 
-/* Indução e via aérea */
 if(veioIntubado()){
 L.push('Paciente '+g('admitido','admitida')+' já '+g('intubado','intubada')+', proveniente da '+(val('origem')==='uti'?'UTI':'emergência')+'.');
 }else if(fezAG()){
@@ -993,7 +1263,6 @@ if(val('inducaoObs'))L.push(ponto(val('inducaoObs')));
 }
 }
 
-/* Analgesia */
 const analg=[],ven=[];
 document.querySelectorAll('.analgVen:checked').forEach(cb=>ven.push(cb.value.toLowerCase()));
 if(checked('analgVenOutros')&&val('analgVenOutrosTxt'))ven.push(lc(val('analgVenOutrosTxt')));
@@ -1001,18 +1270,16 @@ if(ven.length)analg.push('analgesia venosa com '+ven.join(', '));
 if(checked('analgBloqPerif')&&val('analgBloqPerifTxt'))analg.push(lc(val('analgBloqPerifTxt')));
 if(analg.length)L.push('Analgesia: '+analg.join(', ')+'.');
 
-/* Hemodinâmica */
 if(checked('hemoEstavel')){
 L.push('Manteve-se hemodinamicamente estável durante o intraoperatório, sem necessidade de drogas vasoativas.');
 }else if(checked('hemoInstavel')){
 const d=[];
-if(checked('usoVaso')){const v=listaVasos();if(v.length)d.push('uso de '+v.join(', '));}
+if(checked('usoVaso')){const v=listaVasosSBAR();if(v.length)d.push('uso de '+v.join(', '));}
 if(checked('hemoArritmia'))d.push('episódios de arritmia');
 if(val('hemoObs'))d.push(lc(val('hemoObs')));
 L.push('Instabilidade hemodinâmica no intraoperatório'+(d.length?': '+d.join(', '):'')+'.');
 }
 
-/* Respiratório */
 if(checked('respVM')){
 const viaTraq=checked('respTraq')?' via traqueostomia':'';
 if(checked('vmRotina'))L.push(g('Mantido','Mantida')+' em ventilação mecânica'+viaTraq+' com bons parâmetros ventilatórios.');
@@ -1026,7 +1293,6 @@ if(checked('respTraq'))r.push('traqueostomia');
 if(r.length)L.push('Respiratório: '+r.join(', ')+'.');
 }
 
-/* Balanço, ATB, sangue, labs */
 const ap=val('aporteLiquidos'),di=val('diurese');
 if(ap||di)L.push('Balanço hídrico: aporte '+(ap?ap+' mL':'não registrado')+', diurese '+(di?di+' mL':'não registrada')+'.');
 if(val('antibiotico'))L.push('Antibiótico: '+val('antibiotico')+(val('horarioRepique')?', repique previsto para '+val('horarioRepique'):'')+'.');
@@ -1045,8 +1311,12 @@ function gerarRecomendacao(){
 const L=[];
 const transp=[];
 if(checked('monitContinua'))transp.push('monitorização contínua');
-if(checked('usoVasoTransp')){const v=listaVasos();transp.push('drogas vasoativas em bomba de infusão'+(v.length?': '+v.join(', '):''));}
+if(checked('usoVasoTransp')){const v=listaVasosSBAR();transp.push('drogas vasoativas em bomba de infusão'+(v.length?': '+v.join(', '):''));}
 if(transp.length)L.push('Transporte: '+transp.join(', ')+'.');
+
+if(checked('bnmNao'))L.push('Bloqueio neuromuscular: não utilizado.');
+else if(checked('bnmRevertido'))L.push('Bloqueio neuromuscular: revertido ao término do procedimento (TOF >= 0,9 / reversão clínica adequada).');
+else if(checked('bnmResidual'))L.push('ATENÇÃO — Bloqueio neuromuscular residual: manter sedação contínua e ventilação mecânica até reversão completa'+(val('bnmObs')?' ('+val('bnmObs')+')':'')+'.');
 
 const disp=[];
 if(checked('dispAVP'))disp.push(val('dispAVPdesc')?lc(val('dispAVPdesc')):'acesso venoso periférico');
@@ -1074,12 +1344,13 @@ return L.join('\n');
 
 function textoSBAR(){
 const linha='='.repeat(46);
-return linha+'\nPASSAGEM DE PLANTÃO - SBAR ANESTESIA\n'+linha+
+const raw=linha+'\nPASSAGEM DE PLANTÃO - SBAR ANESTESIA\n'+linha+
 '\n\n[S] SITUAÇÃO\n'+gerarSituacao()+
 '\n\n[B] BACKGROUND\n'+gerarBackground()+
 '\n\n[A] AVALIAÇÃO\n'+gerarAvaliacao()+
 '\n\n[R] RECOMENDAÇÃO\n'+gerarRecomendacao()+
 '\n\n'+linha;
+return checked('sbarKeepUnicode')?raw:limparTextoASCII(raw);
 }
 
 /* =====================================================================
@@ -1097,7 +1368,7 @@ const ST_LBL={normal:'Normal',alterado:'Alterado',na:'Não avaliado'};
 const estado=k=>document.querySelector('input[name="st_'+k+'"]:checked')?.value||'';
 const setEstado=(k,v)=>{const r=document.querySelector('input[name="st_'+k+'"][value="'+v+'"]');if(r)r.checked=true;};
 
-const BUNDLE=[['evBTev','Profilaxia de TEV','profilaxia de TEV'],['evBUlcera','Profilaxia de úlcera de estresse','profilaxia de úlcera de estresse'],['evBGlic','Controle glicêmico','controle glicêmico'],['evBCabeceira','Cabeceira elevada (≥30°)','cabeceira elevada (≥30°)'],['evBAnalg','Analgesia prescrita + resgate','analgesia prescrita com resgate'],['evBAntiem','Antiemético prescrito','antiemético prescrito'],['evBTemp','Controle de temperatura / normotermia','controle de temperatura/normotermia'],['evBAtb','Antibiótico em dia / repique','antibiótico em dia / repique'],['evBBalanco','Balanço / reposição volêmica','balanço / reposição volêmica'],['evBDieta','Dieta definida (zero / progressão)','dieta definida'],['evBOcular','Cuidados oculares / sedação se IOT','cuidados oculares / sedação se IOT']];
+const BUNDLE=[['evBTev','Profilaxia de TEV','profilaxia de TEV'],['evBUlcera','Profilaxia de úlcera de estresse','profilaxia de úlcera de estresse'],['evBGlic','Controle glicêmico','controle glicêmico'],['evBCabeceira','Cabeceira elevada (≥30°)','cabeceira elevada (>=30 graus)'],['evBAnalg','Analgesia prescrita + resgate','analgesia prescrita com resgate'],['evBAntiem','Antiemético prescrito','antiemético prescrito'],['evBTemp','Controle de temperatura / normotermia','controle de temperatura/normotermia'],['evBAtb','Antibiótico em dia / repique','antibiótico em dia / repique'],['evBBalanco','Balanço / reposição volêmica','balanço / reposição volêmica'],['evBDieta','Dieta definida (zero / progressão)','dieta definida'],['evBOcular','Cuidados oculares / sedação se IOT','cuidados oculares / sedação se IOT']];
 
 const DISP_TIPOS=['AVP','CVC','PICC','PAI','Sonda vesical (SVD)','SNG/SOG','Tubo orotraqueal','Traqueostomia','Dreno','DVE','Cateter de PIC','Cateter peridural','Outro'];
 const LISTAS={
@@ -1119,11 +1390,7 @@ cult:{id:'evCultList',fields:[
 {f:'status',type:'select',options:[{v:'aguardando',l:'Aguardando resultado'},{v:'concluida',l:'Resultado disponível'}]},
 {f:'germe',type:'text',placeholder:'germe / resultado (se disponível)'}]}
 };
-const SEDA_DRUGS=['Propofol','Fentanil','Midazolam','Dexmedetomidina','Remifentanil','Cetamina','Morfina'];
-const VASO_DRUGS=['Noradrenalina','Vasopressina','Adrenalina','Dobutamina','Dopamina','Nitroglicerina','Nitroprussiato'];
-const RATE_UNITS=['mL/h','mcg/kg/min','mcg/kg/h','mg/kg/h','mcg/min','mg/h','UI/h','U/min'];
 
-/* ---------- Listas repetíveis ---------- */
 function makeField(f){
 let el;
 if(f.type==='select'){el=document.createElement('select');(f.options||[]).forEach(o=>{const opt=document.createElement('option');opt.value=(o&&o.v!==undefined)?o.v:o;opt.textContent=(o&&o.l!==undefined)?o.l:o;el.appendChild(opt);});}
@@ -1146,7 +1413,6 @@ $(id).appendChild(row);
 }
 const leRow=row=>{const o={};row.querySelectorAll('[data-f]').forEach(el=>{o[el.dataset.f]=el.type==='checkbox'?el.checked:el.value.trim();});return o;};
 const readRows=tipo=>Array.from($(LISTAS[tipo].id).querySelectorAll('.rep-row')).map(leRow);
-/* Linha "vazia" = sem nada preenchido (status de cultura tem valor padrão, ignora) */
 const rowVazia=o=>Object.entries(o).every(([k,v])=>k==='status'||!v);
 function removeVazias(tipo){$(LISTAS[tipo].id).querySelectorAll('.rep-row').forEach(r=>{if(rowVazia(leRow(r)))r.remove();});}
 function garanteUmaLinha(){Object.keys(LISTAS).forEach(t=>{if(!$(LISTAS[t].id).children.length)addRow(t);});}
@@ -1158,28 +1424,6 @@ const ins=new Date(v+'T00:00');
 if(isNaN(ins)||isNaN(ev))return null;
 return Math.round((new Date(ev.getFullYear(),ev.getMonth(),ev.getDate())-ins)/86400000);
 }
-
-/* ---------- Drogas em infusão ---------- */
-function buildDrugGroup(containerId,drugs,defUnit,unitPorDroga={}){
-const c=$(containerId);
-drugs.forEach(d=>{
-const row=document.createElement('div');row.className='drug-row';row.dataset.nome=d;
-const lab=document.createElement('label');lab.className='checkbox-label';
-const cb=document.createElement('input');cb.type='checkbox';
-lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+d));
-const rate=document.createElement('input');rate.type='text';rate.inputMode='decimal';rate.placeholder='vazão';rate.className='drug-rate';
-const unit=document.createElement('select');unit.className='drug-unit';
-const un=unitPorDroga[d]||defUnit;
-RATE_UNITS.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u;if(u===un){o.selected=true;o.defaultSelected=true;}unit.appendChild(o);});
-row.append(lab,rate,unit);
-c.appendChild(row);
-});
-}
-function readDrugs(containerId){
-return Array.from($(containerId).querySelectorAll('.drug-row')).filter(r=>r.querySelector('input[type=checkbox]').checked)
-.map(r=>({nome:r.dataset.nome,rate:r.querySelector('.drug-rate').value.trim(),unit:r.querySelector('.drug-unit').value}));
-}
-const fmtDrugs=list=>list.map(d=>d.nome.toLowerCase()+(d.rate?' '+d.rate+(d.unit?' '+d.unit:''):'')).join(', ');
 
 /* ---------- Ventilação ---------- */
 function pesoIdeal(){
@@ -1211,11 +1455,32 @@ info.textContent=parts.join(' · ');
 info.className='vent-info'+(warn?' warn':'');
 }
 
-/* ---------- Renderização por sistema ----------
-   Normal      → texto padrão
-   Alterado    → só o que foi preenchido
-   Não avaliado→ "não avaliado"
-   Sem status  → sistema omitido (avisado ao copiar)                    */
+/* ---------- Débito urinário (mL/kg/h) ---------- */
+function calcDiurese(){
+const vol=num(val('evDiureseVol'));
+const hrs=num(val('evDiureseHoras'));
+const peso=num(val('evPeso'));
+if(vol==null||hrs==null||hrs<=0)return null;
+const rate=peso!=null&&peso>0?vol/(peso*hrs):null;
+return {vol,hrs,peso,rate};
+}
+
+function atualizaDiureseUI(){
+const info=$('evDiureseInfo');
+const d=calcDiurese();
+if(!d){info.textContent='';info.className='vent-info';return;}
+if(d.rate!=null){
+const low=d.rate<0.5;
+const kdigo=d.rate<0.3?' (atenção: < 0,3 mL/kg/h — faixa KDIGO 3)':(low?' (atenção: oligúria < 0,5 mL/kg/h — critério KDIGO)':' (adequado >= 0,5 mL/kg/h)');
+info.textContent='Débito urinário: '+d.vol+' mL em '+d.hrs+' h ('+d.peso+' kg) = '+fmtNum(d.rate,2)+' mL/kg/h'+kdigo;
+info.className='vent-info'+(low?' warn':'');
+}else{
+info.textContent='Volume urinário: '+d.vol+' mL em '+d.hrs+' h (informe o peso real em Identificação para calcular mL/kg/h)';
+info.className='vent-info';
+}
+}
+
+/* ---------- Renderização por sistema ---------- */
 const NA=n=>n+': não avaliado.';
 
 function renderNeuro(){
@@ -1242,7 +1507,7 @@ const st=estado('hemo');
 if(st==='na')return NA('Hemodinâmico');
 if(st==='normal')return 'Hemodinâmico: PA e FC estáveis, ritmo sinusal; sem drogas vasoativas; ausculta cardíaca com bulhas normofonéticas, ritmo regular em 2 tempos, sem sopros.';
 if(st==='alterado'){
-const vaso=readDrugs('evVasoList');
+const vaso=readDrugs('evVasoList','evPeso');
 const lac=val('evHemoLactato');
 return linhaSis('Hemodinâmico',[val('evHemoPA'),vaso.length?'em uso de '+fmtDrugs(vaso):'',lac?(/lact/i.test(lac)?lac:'lactato '+lac):'',val('evHemoObs')]);
 }
@@ -1289,13 +1554,25 @@ function renderRenal(){
 const st=estado('renal');
 const pos=num(val('evRenalBalPos')),neg=num(val('evRenalBalNeg'));
 const bal=(pos!=null||neg!=null)?(()=>{const n=(pos||0)-(neg||0);return 'balanço hídrico '+(n>=0?'+':'−')+Math.abs(Math.round(n))+' mL';})():'';
-if(st==='na')return 'Renal/metabólico: não avaliado'+(bal?'; '+bal:'')+'.';
-if(st==='normal')return linhaSis('Renal/metabólico',['diurese presente e adequada',bal,'função renal e eletrólitos sem alterações relevantes','glicemia controlada']);
-if(st==='alterado'){
-const d=val('evRenalDiurese'),gl=val('evRenalGlic');
-return linhaSis('Renal/metabólico',[d?(/diur|olig|an[úu]r/i.test(d)?d:'diurese '+d):'',bal,val('evRenalLabs'),gl?(/glic/i.test(gl)?gl:'glicemia '+gl):'']);
+const diuCalc=calcDiurese();
+const diuCalcTxt=diuCalc
+  ?(diuCalc.rate!=null
+      ?'diurese '+diuCalc.vol+' mL/'+diuCalc.hrs+'h ('+fmtNum(diuCalc.rate,2)+' mL/kg/h)'
+      :'diurese '+diuCalc.vol+' mL/'+diuCalc.hrs+'h')
+  :'';
+const diuObs=val('evRenalDiurese');
+const diuParts=[diuCalcTxt,diuObs?(/diur|olig|an[úu]r/i.test(diuObs)?diuObs:'diurese: '+diuObs):''].filter(Boolean);
+
+if(st==='na')return 'Renal/metabólico: não avaliado'+(bal?'; '+bal:'')+(diuParts.length?'; '+diuParts.join('; '):'')+'.';
+if(st==='normal'){
+const dTxt=diuParts.length?diuParts.join('; '):'diurese presente e adequada';
+return linhaSis('Renal/metabólico',[dTxt,bal,'função renal e eletrólitos sem alterações relevantes','glicemia controlada']);
 }
-return linhaSis('Renal/metabólico',[bal]);
+if(st==='alterado'){
+const gl=val('evRenalGlic');
+return linhaSis('Renal/metabólico',[...diuParts,bal,val('evRenalLabs'),gl?(/glic/i.test(gl)?gl:'glicemia '+gl):'']);
+}
+return linhaSis('Renal/metabólico',[...diuParts,bal]);
 }
 
 function renderAbd(){
@@ -1331,7 +1608,6 @@ const linha='='.repeat(46);
 const L=[];
 const bloco=(titulo,itens)=>{if(itens.length){L.push('');if(titulo)L.push(titulo);itens.forEach(i=>L.push(i));}};
 
-/* Cabeçalho */
 const ident=[val('evNome')||'Paciente'];
 if(val('evIdade'))ident.push(val('evIdade')+' anos');
 if(val('evSexo'))ident.push('sexo '+val('evSexo'));
@@ -1342,10 +1618,14 @@ if(pod)cab+=' '+cap(pod==='poi'?'pós-operatório imediato':pod+'º dia de pós-
 L.push(cab);
 
 const pi=pesoIdeal();
-if(pi!=null)bloco('',['Altura '+val('evAltura')+' cm; peso predito '+pi.toFixed(0)+' kg; Vc protetor (6–8 mL/kg) '+Math.round(6*pi)+'–'+Math.round(8*pi)+' mL.']);
+const antrop=[];
+if(val('evPeso'))antrop.push('Peso real '+val('evPeso')+' kg');
+if(val('evAltura'))antrop.push('altura '+val('evAltura')+' cm');
+if(pi!=null)antrop.push('peso predito '+pi.toFixed(0)+' kg; Vc protetor (6–8 mL/kg) '+Math.round(6*pi)+'–'+Math.round(8*pi)+' mL');
+if(antrop.length)bloco('',[cap(antrop.join('; '))+'.']);
+
 if(checked('evPermaneceCC'))bloco('',['SITUAÇÃO DE LEITO: permanece em centro cirúrgico aguardando leito de UTI, sob assistência da anestesiologia.']);
 
-/* Dispositivos */
 bloco('DISPOSITIVOS:',readRows('disp').filter(r=>r.tipo||r.sitio||r.data||r.emuso).map(r=>{
 let s='  - '+(r.tipo||'dispositivo');
 if(r.sitio)s+=' ('+r.sitio+')';
@@ -1356,7 +1636,6 @@ else if(r.emuso)s+=': em uso';
 return s;
 }));
 
-/* Antibióticos */
 bloco('ANTIBIÓTICOS:',readRows('atb').filter(r=>r.nome).map(r=>{
 let s='  - '+r.nome;
 const ini=r.inicio?fmtData(r.inicio):'';
@@ -1368,11 +1647,9 @@ else if(ini)s+=': '+ini+dstr;
 return s;
 }));
 
-/* Culturas */
 bloco('CULTURAS:',readRows('cult').filter(r=>r.material).map(r=>
 '  - '+r.material+(r.data?' (coletada em '+fmtData(r.data)+')':'')+(r.status==='concluida'?(r.germe?' — '+r.germe:' — resultado disponível'):' — aguardando resultado')));
 
-/* Profilaxias */
 const pend=[],feito=[],nao=[];
 BUNDLE.forEach(([id,,nome])=>{const v=val(id);if(v==='pend')pend.push(nome);else if(v==='feito')feito.push(nome);else if(v==='nao')nao.push(nome);});
 const bl=[];
@@ -1381,7 +1658,6 @@ if(feito.length)bl.push('  Realizado: '+feito.join(', ')+'.');
 if(nao.length)bl.push('  Não indicado: '+nao.join(', ')+'.');
 bloco('PROFILAXIAS E CUIDADOS:',bl);
 
-/* Sistemas; ferida operatória entra no sistema correspondente quando ele foi avaliado */
 const fo=buildFO();
 let neuro=renderNeuro(),abd=renderAbd(),foLine='';
 if(fo.desc){
@@ -1394,7 +1670,6 @@ else foLine='Ferida operatória '+fo.desc+'.';
 }
 bloco('EXAME POR SISTEMAS:',[neuro,renderHemo(),renderResp(),renderRenal(),abd,foLine,renderInf()].filter(Boolean));
 
-/* Exames */
 if(!checked('evOmitirExames')){
 const gp=[];
 [['pH','evGasoPH'],['pCO₂','evGasoPCO2'],['pO₂','evGasoPO2'],['HCO₃','evGasoHCO3'],['BE','evGasoBE'],['lactato','evGasoLac']].forEach(([r,id])=>{if(val(id))gp.push(r+' '+val(id));});
@@ -1404,7 +1679,6 @@ if(val('evExamesOutros'))ex.push(val('evExamesOutros'));
 bloco('EXAMES:',ex);
 }
 
-/* Avaliação */
 const avNeuro={sedo:'em sedoanalgesia contínua',vigil:gEv('vigil e orientado','vigil e orientada'),rebaixado:'com rebaixamento do nível de consciência',agitado:gEv('agitado','agitada')}[val('evAvNeuro')];
 const avHemo={estavel_sem:'hemodinamicamente estável, sem drogas vasoativas',instavel:'hemodinamicamente instável às custas de drogas vasoativas'}[val('evAvHemo')];
 const avResp={vm:'em ventilação mecânica',espontanea:'em ventilação espontânea',ir:'com insuficiência respiratória'}[val('evAvResp')];
@@ -1420,7 +1694,8 @@ if(val('evConduta'))bloco('',['CONDUTA: '+val('evConduta')]);
 if(val('evPendencias'))bloco('',['PENDÊNCIAS: '+val('evPendencias')]);
 
 const dh=fmtDataHora(val('evDataHora'));
-return linha+'\nEVOLUÇÃO - PÓS-OPERATÓRIO'+(dh?' - '+dh:'')+'\n'+linha+'\n\n'+L.join('\n')+'\n\n'+linha;
+const raw=linha+'\nEVOLUÇÃO - PÓS-OPERATÓRIO'+(dh?' - '+dh:'')+'\n'+linha+'\n\n'+L.join('\n')+'\n\n'+linha;
+return checked('evKeepUnicode')?raw:limparTextoASCII(raw);
 }
 
 function avisoEv(){
@@ -1435,12 +1710,12 @@ const setTxt=(id,v)=>{if(v&&!val(id)){$(id).value=v;n++;}};
 setTxt('evNome',val('nome'));
 setTxt('evSexo',val('sexo'));
 setTxt('evIdade',val('idade'));
+setTxt('evPeso',val('peso'));
 setTxt('evAltura',val('altura'));
 setTxt('evProc',val('procedimento'));
 if(!val('evPOD')){$('evPOD').value='poi';}
 if(val('procedimento'))setTxt('evDx','Pós-operatório imediato de '+lc(val('procedimento'))+(val('motivo')?' por '+lc(val('motivo')):''));
 
-/* Dispositivos (data de inserção = hoje, exceto se veio da UTI) */
 const hoje=val('origem')==='uti'?'':hojeISO();
 const D=[];
 if(checked('dispAVP'))D.push(['AVP',val('dispAVPdesc')]);
@@ -1457,29 +1732,39 @@ removeVazias('disp');
 const jaTem=new Set(readRows('disp').map(r=>r.tipo+'|'+r.sitio));
 D.forEach(([tipo,sitio])=>{if(!jaTem.has(tipo+'|'+sitio)){addRow('disp',{tipo,sitio,data:hoje,emuso:true});n++;}});
 
-/* Antibiótico */
 removeVazias('atb');
 if(val('antibiotico')&&!readRows('atb').some(r=>r.nome.toLowerCase()===val('antibiotico').toLowerCase())){addRow('atb',{nome:val('antibiotico'),inicio:hojeISO(),emuso:true});n++;}
 removeVazias('cult');
 
-/* Drogas vasoativas com dose */
+/* Importa drogas vasoativas com vazão, unidade e diluição */
 if(checked('hemoInstavel')&&checked('usoVaso')){
 let algum=false;
-document.querySelectorAll('.vasoChk:checked').forEach(cb=>{
-const row=$('evVasoList').querySelector('.drug-row[data-nome="'+cb.value+'"]');
-if(!row)return;
-row.querySelector('input[type=checkbox]').checked=true;algum=true;
-const [id,un]=VASO_DOSE[cb.value]||[];
-if(id&&val(id)){row.querySelector('.drug-rate').value=val(id);row.querySelector('.drug-unit').value=un;}
+$('sbarVasoList').querySelectorAll('.drug-row').forEach(sRow=>{
+const cb=sRow.querySelector('input[type=checkbox]');
+if(!cb||!cb.checked)return;
+const nome=sRow.dataset.nome;
+const evRow=$('evVasoList').querySelector('.drug-row[data-nome="'+nome+'"]');
+if(!evRow)return;
+evRow.querySelector('input[type=checkbox]').checked=true;algum=true;
+evRow.querySelector('.drug-rate').value=sRow.querySelector('.drug-rate').value;
+const uSel=evRow.querySelector('.drug-unit');
+uSel.value=sRow.querySelector('.drug-unit').value;
+uSel.dispatchEvent(new Event('change'));
+const sConc=sRow.querySelector('.drug-conc-sel');
+const eConc=evRow.querySelector('.drug-conc-sel');
+if(sConc&&eConc){
+eConc.value=sConc.value;
+eConc.dispatchEvent(new Event('change'));
+if(sConc.value==='custom')evRow.querySelector('.drug-conc-val').value=sRow.querySelector('.drug-conc-val').value;
+}
 n++;
 });
 if(algum&&!estado('hemo'))setEstado('hemo','alterado');
 }
 
-/* Ventilação e sedação */
 if(checked('respVM')||checked('ventVM')){
 if(!checked('evRespVM')){$('evRespVM').checked=true;n++;}
-if(checked('conscSedado')&&!checked('evNeuroIntubado')){$('evNeuroIntubado').checked=true;if(!estado('neuro'))setEstado('neuro','alterado');n++;}
+if((checked('conscSedado')||checked('bnmResidual'))&&!checked('evNeuroIntubado')){$('evNeuroIntubado').checked=true;if(!estado('neuro'))setEstado('neuro','alterado');n++;}
 }
 
 garanteUmaLinha();
@@ -1492,7 +1777,7 @@ regra('evAvNeuro',()=>checked('evNeuroIntubado'),'sedo');
 regra('evAvNeuro',()=>!checked('evNeuroIntubado')&&estado('neuro')==='normal','vigil');
 regra('evAvResp',()=>checked('evRespVM'),'vm');
 regra('evAvResp',()=>!checked('evRespVM')&&estado('resp')==='normal','espontanea');
-regra('evAvHemo',()=>estado('hemo')!=='normal'&&readDrugs('evVasoList').length>0,'instavel');
+regra('evAvHemo',()=>estado('hemo')!=='normal'&&readDrugs('evVasoList','evPeso').length>0,'instavel');
 regra('evAvHemo',()=>estado('hemo')==='normal','estavel_sem');
 }
 
@@ -1513,22 +1798,28 @@ c.className='st-chip '+(st||(intub?'alterado':''));
 });
 document.querySelectorAll('.bundleSel').forEach(corBundle);
 atualizaVent();
+atualizaDiureseUI();
+atualizaVasosUI('evVasoList','evPeso');
 }
 
 function resetEv(){
 Object.values(LISTAS).forEach(l=>$(l.id).innerHTML='');
 garanteUmaLinha();
 $('evDataHora').value=agoraLocal();
+$('evDiureseHoras').value='24';
+$('evVasoList').querySelectorAll('.drug-row').forEach(r=>{
+const u=r.querySelector('.drug-unit');if(u)u.dispatchEvent(new Event('change'));
+const c=r.querySelector('.drug-conc-sel');if(c)c.dispatchEvent(new Event('change'));
+});
 }
 
 function initEv(){
-/* Segmentos Normal/Alterado/Não avaliado */
 document.querySelectorAll('.seg[data-sis]').forEach(d=>{
 const k=d.dataset.sis;
 d.innerHTML=['normal','alterado','na'].map(v=>'<label><input type="radio" name="st_'+k+'" value="'+v+'"><span>'+ST_LBL[v]+'</span></label>').join('');
 });
-/* Digitar/marcar algo num sistema sem status → "Alterado" */
 SIS.forEach(s=>['input','change'].forEach(ev=>$(s.det).addEventListener(ev,e=>{if(e.isTrusted&&!estado(s.k))setEstado(s.k,'alterado');})));
+['evDiureseVol','evRenalDiurese'].forEach(id=>$(id).addEventListener('input',e=>{if(e.isTrusted&&!estado('renal'))setEstado('renal','alterado');}));
 $('evSedaWrap').addEventListener('change',e=>{if(e.isTrusted&&!estado('neuro'))setEstado('neuro','alterado');});
 $('evNeuroIntubado').addEventListener('change',e=>{if(e.target.checked&&estado('neuro')!=='na')setEstado('neuro','alterado');});
 $('evTodosNormais').addEventListener('click',()=>{
@@ -1538,26 +1829,24 @@ atualizaUI();
 toast(m.length?m.length+' sistema(s) marcados como normais':'Todos os sistemas já têm status');
 });
 
-/* Profilaxias geradas a partir da lista */
 $('evBundleGrid').innerHTML=BUNDLE.map(([id,rot])=>'<div class="bundle-row"><label for="'+id+'">'+rot+'</label><select id="'+id+'" class="bundleSel"><option value="">—</option><option value="feito">Feito</option><option value="nao">Não indicado</option><option value="pend">Pendente</option></select></div>').join('');
 
-/* PO */
 $('evPOD').innerHTML=[['','—'],['poi','PO imediato']].concat(Array.from({length:20},(_,i)=>[String(i+1),(i+1)+'º PO'])).map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
 
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addRow(b.dataset.add)));
-buildDrugGroup('evSedaList',SEDA_DRUGS,'mL/h');
-buildDrugGroup('evVasoList',VASO_DRUGS,'mcg/kg/min',{Vasopressina:'U/min',Adrenalina:'mcg/kg/min'});
+buildDrugGroup('evSedaList',SEDA_DRUGS,'mL/h',false);
+buildDrugGroup('evVasoList',VASO_DRUGS_EV,'mL/h',true);
 $('evImportar').addEventListener('click',importarSBAR);
 regrasEv();
 resetEv();
 }
 
 /* =====================================================================
-   PAINÉIS: gerar+copiar, PDF, limpar, pré-visualização ao vivo
+   PAINÉIS: gerar+copiar, PDF nativo, limpar, pré-visualização ao vivo
    ===================================================================== */
 const PAINEIS={
-sbar:{root:'tab-sbar',out:'resultado',gera:textoSBAR,pdf:'sbar-anestesia.pdf',reset:setDefaultsSBAR,texto:''},
-ev:{root:'tab-ev',out:'evResultado',gera:textoEvolucao,pdf:'evolucao-posop.pdf',reset:resetEv,aviso:avisoEv,texto:''}
+sbar:{root:'tab-sbar',out:'resultado',gera:textoSBAR,pdf:'SBAR-Anestesia',reset:setDefaultsSBAR,texto:''},
+ev:{root:'tab-ev',out:'evResultado',gera:textoEvolucao,pdf:'Evolucao-PosOp',reset:resetEv,aviso:avisoEv,texto:''}
 };
 let painelAtivo='sbar';
 const VAZIO='<div class="resultado-vazio">Clique em "Gerar e copiar"</div>';
@@ -1573,9 +1862,11 @@ if(!ok)toast('Não foi possível copiar — selecione o texto manualmente','erro
 else toast('Copiado'+(av?' · '+av:''),av?'warn':'');
 },
 pdf(p){
-if(!window.jspdf){toast('Biblioteca de PDF indisponível (sem conexão?)','erro');return;}
 render(p);
-salvaPDF(PAINEIS[p].texto,PAINEIS[p].pdf);
+const P=PAINEIS[p];
+const nomePac=val(p==='sbar'?'nome':'evNome');
+const titulo=P.pdf+(nomePac?' - '+nomePac:'');
+geraPDFNativo(P.texto,titulo);
 },
 limpar(p){
 if(!confirm('Limpar todos os campos?'))return;
@@ -1614,6 +1905,7 @@ Object.entries(PAINEIS).forEach(([k,P])=>vis($(P.root),k===painelAtivo));
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
+initTema();
 initRadiosDesmarcaveis();
 initSBAR();
 initEv();
