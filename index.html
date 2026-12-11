@@ -236,7 +236,7 @@ html.dark .seg input:checked+span{color:#042f2e}
 </div>
 <div class="grid">
 <div class="field"><label>Alergias</label><div class="inline"><input type="text" id="alergias" placeholder="Ex: Dipirona"/><label class="checkbox-label"><input type="checkbox" id="alergiasDesc"/> Desconhecido</label></div></div>
-<div class="field"><label>Cirurgias prévias</label><input type="text" id="cirurgias" placeholder="Ex: Colecistectomia"/></div>
+<div class="field"><label>Cirurgias prévias</label><div class="inline"><input type="text" id="cirurgias" placeholder="Ex: Colecistectomia"/><label class="checkbox-label"><input type="checkbox" id="cirurgiasDesc"/> Desconhecido</label></div></div>
 </div>
 <div class="field"><label>Medicações de uso habitual</label><div class="inline"><input type="text" id="medicacoes" placeholder="Ex: Losartana 50mg"/><label class="checkbox-label"><input type="checkbox" id="medicacoesDesc"/> Desconhecido</label></div></div>
 </div>
@@ -343,7 +343,11 @@ html.dark .seg input:checked+span{color:#042f2e}
 <div id="hemoInstDet" style="display:none" class="subsection">
 <div class="checkbox-group">
 <label class="checkbox-label"><input type="checkbox" id="usoVaso" data-toggle="vasoDet"/> Drogas vasoativas</label>
-<label class="checkbox-label"><input type="checkbox" id="hemoArritmia"/> Arritmia</label>
+<label class="checkbox-label"><input type="checkbox" id="hemoArritmia" data-toggle="arritmiaWrap"/> Arritmia</label>
+</div>
+<div id="arritmiaWrap" style="display:none;margin-top:10px">
+<label>Qual arritmia / conduta</label>
+<input type="text" id="hemoArritmiaTxt" placeholder="Ex: FA de alta resposta revertida com amiodarona, TSV, BAVT, extrassístoles..."/>
 </div>
 <div id="vasoDet" style="display:none;margin-top:10px">
 <div class="hint" style="margin:0 0 8px">Informe a dose direta (mcg/kg/min ou U/min) ou a vazão em mL/h com a diluição (peso no Background converte automaticamente).</div>
@@ -408,13 +412,17 @@ html.dark .seg input:checked+span{color:#042f2e}
 <div class="field"><label>Sangramento estimado (mL)</label><input type="number" id="sangramentoEst" placeholder="Ex: 500" min="0"/></div>
 <div class="field" style="display:flex;align-items:center;margin-top:24px"><label class="checkbox-label"><input type="checkbox" id="sangramentoNM"/> Não mensurável</label></div>
 </div>
-<label class="checkbox-label" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="transfusaoChk" data-toggle="transfusaoDet"/> Transfusão realizada</label>
+<label class="checkbox-label" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="transfusaoChk" data-toggle="transfusaoDet"/> Transfusão / hemoderivados realizados</label>
 <div id="transfusaoDet" style="display:none" class="subsection">
 <div class="grid-3">
-<input type="number" id="qtyCH" placeholder="CH (un)" min="0"/>
-<input type="number" id="qtyPFC" placeholder="PFC (un)" min="0"/>
-<input type="number" id="qtyPlaq" placeholder="Plaquetas (un)" min="0"/>
+<div class="field"><label>Concentrado de hemácias (un)</label><input type="number" id="qtyCH" placeholder="CH (un)" min="0"/></div>
+<div class="field"><label>Plasma fresco congelado (un)</label><input type="number" id="qtyPFC" placeholder="PFC (un)" min="0"/></div>
+<div class="field"><label>Plaquetas (un)</label><input type="number" id="qtyPlaq" placeholder="Plaquetas (un)" min="0"/></div>
+<div class="field"><label>Crioprecipitado (un)</label><input type="number" id="qtyCrio" placeholder="Crio (un)" min="0"/></div>
+<div class="field"><label>Fibrinogênio (g)</label><input type="number" id="qtyFib" placeholder="Ex: 2" min="0" step="0.5"/></div>
+<div class="field"><label>Complexo protrombínico (UI)</label><input type="number" id="qtyCCP" placeholder="Ex: 1500" min="0" step="100"/></div>
 </div>
+<div class="field" style="margin-top:10px"><label>Outros hemocomponentes / derivados</label><input type="text" id="transfusaoOutros" placeholder="Ex: ácido tranexâmico 1g, albumina 20%, fator VIIa..."/></div>
 </div>
 </div>
 
@@ -1166,7 +1174,7 @@ atualizaVasosUI('sbarVasoList','peso');
 function uiSBAR(){
 vis($('origemDetalhes'),['uti','emergencia'].includes(val('origem')));
 vis($('inducaoCampos'),fezAG()&&!veioIntubado());
-['alergias','medicacoes'].forEach(id=>{const d=checked(id+'Desc');$(id).disabled=d;if(d)$(id).value='';});
+['alergias','cirurgias','medicacoes'].forEach(id=>{const d=checked(id+'Desc');$(id).disabled=d;if(d)$(id).value='';});
 atualizaVasosUI('sbarVasoList','peso');
 }
 
@@ -1207,7 +1215,7 @@ if(checked('comorbOutrosChk')&&val('comorbOutrosTxt'))c.push(val('comorbOutrosTx
 L.push(c.length?'Comorbidades: '+c.join(', ')+'.':'Nega comorbidades.');
 }
 L.push(checked('alergiasDesc')?'Alergias: desconhecidas.':(val('alergias')?'Alergias: '+val('alergias')+'.':'Nega alergias.'));
-L.push(val('cirurgias')?'Cirurgias prévias: '+val('cirurgias')+'.':'Nega cirurgias prévias.');
+L.push(checked('cirurgiasDesc')?'Cirurgias prévias: desconhecidas.':(val('cirurgias')?'Cirurgias prévias: '+val('cirurgias')+'.':'Nega cirurgias prévias.'));
 L.push(checked('medicacoesDesc')?'Medicações de uso contínuo: desconhecidas.':(val('medicacoes')?'Medicações em uso: '+val('medicacoes')+'.':'Nega medicações de uso contínuo.'));
 if(val('tipoCirurgia'))L.push('Cirurgia de '+val('tipoCirurgia')+' porte.');
 return L.join('\n');
@@ -1275,7 +1283,7 @@ L.push('Manteve-se hemodinamicamente estável durante o intraoperatório, sem ne
 }else if(checked('hemoInstavel')){
 const d=[];
 if(checked('usoVaso')){const v=listaVasosSBAR();if(v.length)d.push('uso de '+v.join(', '));}
-if(checked('hemoArritmia'))d.push('episódios de arritmia');
+if(checked('hemoArritmia'))d.push(val('hemoArritmiaTxt')?'arritmia ('+lc(val('hemoArritmiaTxt'))+')':'episódios de arritmia');
 if(val('hemoObs'))d.push(lc(val('hemoObs')));
 L.push('Instabilidade hemodinâmica no intraoperatório'+(d.length?': '+d.join(', '):'')+'.');
 }
@@ -1299,8 +1307,11 @@ if(val('antibiotico'))L.push('Antibiótico: '+val('antibiotico')+(val('horarioRe
 if(val('sangramentoEst')||checked('sangramentoNM'))L.push('Sangramento estimado: '+(checked('sangramentoNM')?'não mensurável':val('sangramentoEst')+' mL')+'.');
 if(checked('transfusaoChk')){
 const t=[];
-[['qtyCH','concentrado de hemácias'],['qtyPFC','plasma fresco'],['qtyPlaq','plaquetas']].forEach(([id,n])=>{const q=parseInt(val(id),10);if(q>0)t.push(q+' unidade'+(q>1?'s':'')+' de '+n);});
-if(t.length)L.push(g('Transfundido','Transfundida')+' '+t.join(', ')+'.');
+[['qtyCH','concentrado de hemácias'],['qtyPFC','plasma fresco'],['qtyPlaq','plaquetas'],['qtyCrio','crioprecipitado']].forEach(([id,n])=>{const q=parseInt(val(id),10);if(q>0)t.push(q+' unidade'+(q>1?'s':'')+' de '+n);});
+const fib=num(val('qtyFib'));if(fib!=null&&fib>0)t.push(fmtNum(fib,fib%1===0?0:1)+' g de fibrinogênio');
+const ccp=parseInt(val('qtyCCP'),10);if(ccp>0)t.push(ccp+' UI de complexo protrombínico');
+if(val('transfusaoOutros'))t.push(lc(val('transfusaoOutros')));
+if(t.length)L.push(g('Transfundido / administrado: ','Transfundida / administrado: ')+t.join(', ')+'.');
 }
 if(val('glicemia'))L.push('Glicemia: '+val('glicemia')+' mg/dL.');
 if(val('labs'))L.push('Exames: '+ponto(val('labs')));
